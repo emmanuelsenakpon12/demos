@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plombier Bordeaux – AquaPro Services | Dépannage 7j/7, devis gratuit</title>
+<meta name="description" content="Votre plombier à Bordeaux et dans un rayon de 30 km : dépannage 7j/7, recherche de fuite, chauffe-eau, chauffage, salle de bain. Intervention sous 2 h, devis gratuit.">
+<meta name="theme-color" content="#0F3556">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="AquaPro Services – Votre plombier de confiance à Bordeaux">
+<meta property="og:description" content="Dépannage 7j/7, intervention sous 2 h, devis gratuit, garantie 10 ans.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&w=1200&q=75">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F3556'/%3E%3Cpath d='M16 6c5 6 7 9 7 13a7 7 0 0 1-14 0c0-4 2-7 7-13z' fill='%23FF7A1A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<!-- Données structurées : plombier (LocalBusiness) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Plumber", "LocalBusiness"],
+  "name": "AquaPro Services",
+  "description": "Plomberie et chauffage à Bordeaux et dans un rayon de 30 km.",
+  "image": "https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&w=1200&q=75",
+  "telephone": "+33556000000",
+  "email": "contact@aquapro-services.example",
+  "priceRange": "€€",
+  "address": { "@type": "PostalAddress", "streetAddress": "27 rue des Fontainiers", "postalCode": "33000", "addressLocality": "Bordeaux", "addressCountry": "FR" },
+  "areaServed": { "@type": "GeoCircle", "geoMidpoint": { "@type": "GeoCoordinates", "latitude": 44.8378, "longitude": -0.5792 }, "geoRadius": "30000" },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "17:00" }
+  ],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "reviewCount": "380" }
+}
+</script>
+
+<style>
+/* ========== Variables et base ========== */
+:root {
+  --marine: #0F3556;
+  --marine-fonce: #0A2740;
+  --bleu: #1B7FC1;
+  --bleu-texte: #146AA3;
+  --orange: #FF7A1A;
+  --orange-clair: #FF9443;
+  --fond: #F4F7FA;
+  --texte: #1C2733;
+  --doux: #4C5B6B;
+  --trait: #D9E2EA;
+  --rayon: 14px;
+  --ombre: 0 10px 30px -14px rgba(15, 53, 86, .3);
+  --titre: "Poppins", system-ui, sans-serif;
+  --corps: "Inter", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 400 1.0625rem/1.65 var(--corps); }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+h1, h2, h3, p, ul, ol, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 700; line-height: 1.2; color: var(--marine); text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.625rem); letter-spacing: -.015em; }
+h3 { font-size: 1.1875rem; font-weight: 600; }
+a { color: inherit; }
+a[href^="tel:"] { white-space: nowrap; }
+[hidden] { display: none !important; }
+#confirmation:focus { outline: none !important; }
+.i { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.conteneur { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.section { padding-block: clamp(64px, 8.5vw, 108px); }
+.blanc { background: #fff; }
+.chapo { max-width: 60ch; margin-top: 14px; color: var(--doux); }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; border-radius: 6px; }
+.sombre :focus-visible { outline-color: #fff; }
+.evitement { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 12px 20px; background: #fff; color: var(--marine); }
+.evitement:focus { top: 0; }
+
+/* ========== Boutons ========== */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 28px; border: 2px solid transparent; border-radius: 12px; font: 600 1.0625rem/1.2 var(--corps); text-decoration: none; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.btn:active { transform: translateY(1px); }
+.btn-orange { background: var(--orange); color: var(--marine-fonce); }
+.btn-orange:hover { background: var(--orange-clair); }
+.btn-blanc { border-color: rgba(255, 255, 255, .65); color: #fff; }
+.btn-blanc:hover { background: #fff; color: var(--marine); }
+
+/* ========== Barre supérieure et navigation ========== */
+.urgence { background: var(--marine-fonce); color: #fff; font-size: .9688rem; }
+.urgence .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; }
+.urgence a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.urgence a:hover { text-decoration: underline; }
+.urgence .i { width: 18px; height: 18px; color: var(--orange); }
+.entete { position: sticky; top: 0; z-index: 50; background: #fff; box-shadow: 0 1px 0 var(--trait); }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 76px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 700 1.1875rem/1 var(--titre); color: var(--marine); text-decoration: none; white-space: nowrap; }
+.logo svg { width: 26px; height: 32px; }
+.menu, .menu ul { display: flex; align-items: center; }
+.menu { gap: 20px; }
+.menu ul { gap: 18px; }
+.menu li a { display: block; padding: 10px 0; font-size: .9375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.menu li a:hover { color: var(--bleu-texte); }
+.menu .btn { min-height: 46px; padding: 8px 18px; font-size: .9375rem; white-space: nowrap; }
+.tel-nav { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; color: var(--marine); text-decoration: none; white-space: nowrap; }
+.tel-nav .i { width: 20px; height: 20px; color: var(--bleu); }
+.burger { display: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: var(--marine); cursor: pointer; }
+.burger span { display: block; width: 26px; height: 3px; margin: 5px auto; border-radius: 2px; background: currentColor; transition: transform .25s, opacity .25s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ========== Accueil ========== */
+.hero { position: relative; background: var(--marine); color: #fff; }
+.hero .conteneur { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: min(640px, 78vh); }
+.hero-texte { position: relative; z-index: 1; padding: 72px 40px 132px 0; }
+.hero h1 { color: #fff; font-size: clamp(2.25rem, 1.4rem + 3.1vw, 3.75rem); line-height: 1.1; letter-spacing: -.025em; }
+.hero-texte > p { max-width: 48ch; margin-top: 20px; font-size: 1.125rem; color: #DCE8F2; }
+.hero-photo { position: absolute; inset: 0 0 0 52%; clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%); }
+.hero-photo img { object-position: 60% 50%; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; }
+.badges li { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.badges .i { width: 20px; height: 20px; color: var(--orange); stroke-width: 2.4; }
+
+/* ========== Chiffres clés ========== */
+.chiffres { position: relative; z-index: 2; margin-top: -60px; }
+.chiffres ul { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: var(--rayon); box-shadow: var(--ombre); }
+.chiffres li { padding: 28px 24px; }
+.chiffres li + li { border-left: 1px solid var(--trait); }
+.chiffres b { display: block; font: 700 2rem/1.15 var(--titre); color: var(--marine); white-space: nowrap; }
+.chiffres span { color: var(--doux); }
+
+/* ========== Services ========== */
+.services ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.services li { display: flex; flex-direction: column; padding: 30px; background: #fff; border-radius: var(--rayon); box-shadow: var(--ombre); }
+.services .i { width: 42px; height: 42px; color: var(--bleu); stroke-width: 1.4; }
+.services h3 { margin-top: 20px; }
+.services p { margin: 8px 0 20px; color: var(--doux); }
+.services strong { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--trait); font-weight: 500; }
+.services strong b { font: 700 1.25rem var(--titre); color: var(--marine); }
+
+/* ========== Tarifs ========== */
+.tarifs .conteneur { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.tarifs .btn { margin-top: 28px; }
+.garantie { margin-top: 20px; font-weight: 600; color: var(--marine); }
+table { width: 100%; border-collapse: collapse; }
+thead th { padding: 0 0 12px; text-align: left; font-weight: 600; color: var(--doux); font-size: .9375rem; }
+tbody th { padding: 17px 16px 17px 0; text-align: left; font-weight: 600; color: var(--marine); }
+tbody th span { display: block; font-weight: 400; font-size: .9375rem; color: var(--doux); }
+tbody tr { border-top: 1px solid var(--trait); }
+td { padding: 17px 0; font: 700 1.125rem var(--titre); color: var(--marine); white-space: nowrap; }
+thead th:last-child, td { text-align: right; }
+
+/* ========== Étapes ========== */
+.etapes { background: var(--marine); color: #DCE8F2; }
+.etapes h2, .etapes h3 { color: #fff; }
+.etapes ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 44px; counter-reset: e; }
+.etapes li { position: relative; padding-top: 66px; counter-increment: e; }
+.etapes li::before { content: counter(e); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--orange); color: var(--marine-fonce); font: 700 1.25rem var(--titre); }
+.etapes li:not(:last-child)::after { content: ""; position: absolute; top: 22px; left: 58px; right: -16px; height: 2px; background: rgba(255, 255, 255, .25); }
+.etapes p { margin-top: 8px; }
+
+/* ========== Réalisations avant / après ========== */
+.chantiers { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 28px; margin-top: 40px; }
+.comparateur { --p: 50%; position: relative; aspect-ratio: 3 / 2; border-radius: var(--rayon); overflow: hidden; background: var(--trait); }
+.comparateur img { position: absolute; inset: 0; }
+.comparateur .avant { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
+.comparateur .avant img { filter: sepia(.6) saturate(.65) brightness(.62) contrast(.88); }
+.comparateur .avant::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 90%, rgba(66, 48, 20, .55), transparent 50%), radial-gradient(ellipse at 75% 10%, rgba(80, 66, 30, .45), transparent 45%); }
+.comparateur .barre { position: absolute; top: 0; bottom: 0; left: var(--p); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+.comparateur .barre::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 46px; height: 46px; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: var(--marine); font: 700 1.25rem/1 var(--corps); box-shadow: var(--ombre); }
+.comparateur input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.comparateur:has(input:focus-visible) { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.etiq { position: absolute; bottom: 14px; padding: 4px 12px; border-radius: 6px; background: rgba(10, 39, 64, .88); color: #fff; font-size: .875rem; font-weight: 600; pointer-events: none; }
+.etiq.g { left: 14px; }
+.etiq.d { right: 14px; }
+.chantiers h3 { margin-top: 18px; }
+.chantiers p { margin-top: 4px; color: var(--doux); }
+
+/* ========== Avis ========== */
+.avis ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+.avis li { display: flex; flex-direction: column; padding: 30px; background: var(--fond); border-radius: var(--rayon); }
+.etoiles { color: #B85100; letter-spacing: 2px; font-size: 1.125rem; }
+.avis blockquote { margin: 12px 0 22px; }
+.avis li p { margin-top: auto; font-weight: 600; color: var(--marine); }
+.avis li p span { display: block; font-weight: 400; font-size: .9375rem; color: var(--doux); }
+
+/* ========== Zone d'intervention ========== */
+.zone .conteneur { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.zone ul { display: flex; flex-wrap: wrap; gap: 12px; }
+.zone li { padding: 11px 20px; border: 1px solid var(--trait); border-radius: 999px; background: #fff; font-weight: 500; color: var(--marine); }
+
+/* ========== Formulaire de devis ========== */
+.devis { background: var(--marine); color: #DCE8F2; }
+.devis .conteneur { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.devis h2 { color: #fff; }
+.devis .chapo { color: inherit; }
+.gros-tel { display: inline-flex; align-items: center; gap: 12px; margin-top: 26px; font: 700 clamp(1.5rem, 1.2rem + 1.2vw, 2rem) var(--titre); color: #fff; text-decoration: none; white-space: nowrap; }
+.gros-tel .i { width: 30px; height: 30px; color: var(--orange); }
+.carte-form { padding: clamp(24px, 4vw, 44px); background: #fff; color: var(--texte); border-radius: var(--rayon); }
+.carte-form :focus-visible { outline-color: var(--bleu); }
+#form-devis { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.champ { display: grid; gap: 7px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.plein { grid-column: 1 / -1; }
+label, legend { padding: 0; font-weight: 600; font-size: .9688rem; }
+.champ > input, select, textarea { width: 100%; min-width: 0; min-height: 54px; padding: 12px 16px; border: 1.5px solid #7D8D9C; border-radius: 10px; background: #fff; color: var(--texte); font: 400 1rem/1.4 var(--corps); }
+textarea { min-height: 116px; resize: vertical; }
+.champ > [aria-invalid="true"] { border-color: #B3261E; }
+.erreur { color: #B3261E; font-size: .9063rem; line-height: 1.4; }
+.erreur:empty { display: none; }
+.choix { display: flex; gap: 12px; margin-top: 7px; }
+.choix label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 52px; padding: 8px 16px; border: 1.5px solid #7D8D9C; border-radius: 10px; font-weight: 500; cursor: pointer; }
+.choix label:has(:checked) { border-color: var(--bleu); background: #EAF4FB; }
+.choix input { width: 20px; height: 20px; margin: 0; accent-color: var(--bleu); }
+.confirmation { padding-block: 24px; text-align: center; }
+.confirmation > .i { width: 68px; height: 68px; color: var(--bleu); stroke-width: 1.4; }
+.confirmation h3 { margin-top: 16px; font-size: 1.625rem; }
+.confirmation p { max-width: 44ch; margin: 12px auto 24px; }
+
+/* ========== FAQ ========== */
+.faq .conteneur { max-width: 860px; }
+.faq-liste { margin-top: 32px; border-bottom: 1px solid var(--trait); }
+.faq-item { border-top: 1px solid var(--trait); }
+.faq-item h3 { font-size: 1.125rem; }
+.faq-item button { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; padding: 22px 0; border: 0; background: none; color: var(--marine); font: inherit; text-align: left; cursor: pointer; }
+.faq-item .i { transition: transform .3s; color: var(--bleu); }
+.faq-item [aria-expanded="true"] .i { transform: rotate(180deg); }
+.faq-rep { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .3s, visibility .3s; }
+.faq-rep.ouvert { grid-template-rows: 1fr; visibility: visible; }
+.faq-rep > div { overflow: hidden; }
+.faq-rep p { max-width: 68ch; padding-bottom: 24px; }
+
+/* ========== Pied de page et bouton flottant ========== */
+.pied { padding-block: 60px 30px; background: var(--marine-fonce); color: #C9D7E3; }
+.pied .haut { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 36px; }
+.pied h3 { margin-bottom: 12px; color: #fff; font-size: 1.0625rem; }
+.pied .logo { color: #fff; margin-bottom: 16px; }
+.pied address { font-style: normal; }
+.pied li a { display: inline-block; padding: 4px 0; text-decoration: none; }
+.pied li a:hover { text-decoration: underline; }
+.pied .bas { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .16); font-size: .9375rem; }
+.flottant { display: none; }
+
+/* ========== Apparition au défilement ========== */
+.js .fondu { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.js .fondu.visible { opacity: 1; transform: none; }
+
+/* ========== Adaptation aux écrans ========== */
+@media (max-width: 1180px) {
+  .burger { display: block; margin-right: -10px; }
+  .tel-nav { margin-left: auto; }
+  .menu { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 18px; padding: 10px 20px 26px; background: #fff; box-shadow: 0 24px 40px -20px rgba(15, 53, 86, .4); max-height: calc(100vh - 76px); overflow-y: auto; }
+  .menu.ouvert { display: flex; }
+  .menu ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .menu li a { padding: 14px 0; font-size: 1.0625rem; border-bottom: 1px solid var(--trait); }
+  .menu .btn { min-height: 54px; }
+}
+@media (max-width: 900px) {
+  .hero { display: flex; flex-direction: column-reverse; }
+  .hero .conteneur { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-photo { position: static; clip-path: none; height: 260px; }
+  .hero-texte { padding: 36px 0 100px; }
+  .services ul, .chiffres ul, .etapes ol, .pied .haut { grid-template-columns: 1fr 1fr; }
+  .chiffres li { padding: 22px 20px; }
+  .chiffres li:nth-child(3) { border-left: 0; }
+  .chiffres li:nth-child(n+3) { border-top: 1px solid var(--trait); }
+  .etapes li::after { display: none; }
+  .tarifs .conteneur, .avis ul, .zone .conteneur, .devis .conteneur { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .pied { padding-bottom: 108px; }
+  .flottant { position: fixed; inset: auto 0 0; z-index: 40; display: block; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -6px 24px rgba(15, 53, 86, .18); }
+  .flottant .btn { width: 100%; }
+}
+@media (max-width: 600px) {
+  .tel-nav { display: none; }
+  .hero-photo { height: 190px; }
+  .btn { padding-inline: 18px; }
+  .pied .haut { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .actions .btn { width: 100%; }
+  .chiffres b { font-size: 1.5rem; }
+  .services ul, .chantiers, #form-devis { grid-template-columns: minmax(0, 1fr); }
+  .etapes ol { grid-template-columns: 1fr; }
+  .etapes li { padding: 4px 0 0 66px; }
+  .urgence { font-size: .9063rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .js .fondu { opacity: 1; transform: none; }
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- Icônes SVG réutilisées dans la page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.500 1.800a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.200 2 2 0 0 1 5 3z"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 7"/></symbol>
+  <symbol id="i-bas" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-rond" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.500 12.500l3 3 6-6.500"/></symbol>
+  <symbol id="i-urgence" viewBox="0 0 24 24"><path d="M6 20v-7a6 6 0 0 1 12 0v7M3 20h18M12 3.500V1.500M4.500 6L3.300 4.800M19.500 6l1.200-1.200M12 11v4"/></symbol>
+  <symbol id="i-fuite" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.500"/><path d="M15.500 15.500L22 22M10 6c2 2.500 2.800 3.800 2.800 5.200a2.800 2.800 0 0 1-5.600 0C7.200 9.800 8 8.500 10 6z"/></symbol>
+  <symbol id="i-bain" viewBox="0 0 24 24"><path d="M2 12h20v2a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6zM5 12V5a2.500 2.500 0 0 1 5 0M7 20l-1 2M17 20l1 2M8 6.500h4"/></symbol>
+  <symbol id="i-ballon" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="17" rx="4"/><path d="M9.500 19v3M14.500 19v3M9 15h6M12 6c1.500 1.800 2 2.600 2 3.400a2 2 0 0 1-4 0C10 8.600 10.500 7.800 12 6z"/></symbol>
+  <symbol id="i-radiateur" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM8 8v11M12 8v11M16 8v11M6 19v2M18 19v2M8 5c0-1.500 1.500-1.500 1.500-3M14 5c0-1.500 1.500-1.500 1.500-3"/></symbol>
+  <symbol id="i-maison" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5.500 9v12h13V9M9.500 21v-6h5v6"/></symbol>
+  <symbol id="i-goutte" viewBox="0 0 26 32"><path d="M13 1c8 10 12 15 12 20a12 10.500 0 0 1-24 0C1 16 5 11 13 1z" fill="#1B7FC1"/><path d="M7 21a6 6 0 0 0 6 6" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ========== 1. Barre supérieure ========== -->
+<div class="urgence sombre">
+  <div class="conteneur"><span>Urgence plomberie 7j/7</span><a href="tel:+33556000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>05 56 00 00 00</a></div>
+</div>
+
+<!-- ========== 2. Navigation ========== -->
+<header class="entete">
+  <div class="conteneur">
+    <a class="logo" href="#accueil"><svg aria-hidden="true"><use href="#i-goutte"/></svg>AquaPro Services</a>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#tarifs">Tarifs</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#zone">Zone d’intervention</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-orange" href="#devis">Devis gratuit</a>
+    </nav>
+    <a class="tel-nav" href="tel:+33556000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>05 56 00 00 00</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ========== 3. Accueil ========== -->
+<section class="hero sombre" id="accueil">
+  <div class="conteneur">
+    <div class="hero-texte">
+      <h1>Votre plombier de confiance à Bordeaux</h1>
+      <p>Fuite, panne de chauffe-eau, salle de bain à refaire : nos plombiers interviennent chez vous à Bordeaux et 30 km autour, avec un prix annoncé avant de commencer.</p>
+      <div class="actions">
+        <a class="btn btn-orange" href="tel:+33556000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>Appeler maintenant</a>
+        <a class="btn btn-blanc" href="#devis">Demander un devis gratuit</a>
+      </div>
+      <ul class="badges">
+        <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Intervention sous 2 h</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Devis gratuit</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Garantie 10 ans</li>
+      </ul>
+    </div>
+  </div>
+  <div class="hero-photo"><img src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&fit=crop&w=1300&q=75" alt="Plombier réparant un siphon sous un évier" fetchpriority="high"></div>
+</section>
+
+<!-- ========== 4. Chiffres clés ========== -->
+<section class="chiffres" aria-label="AquaPro en chiffres">
+  <ul class="conteneur">
+    <li><b>15 ans</b><span>d’expérience</span></li>
+    <li><b>2 400+</b><span>interventions</span></li>
+    <li><b>4,9/5</b><span>sur 380 avis</span></li>
+    <li><b>98 %</b><span>de clients satisfaits</span></li>
+  </ul>
+</section>
+
+<!-- ========== 5. Services ========== -->
+<section class="section services" id="services">
+  <div class="conteneur">
+    <h2>Nos services de plomberie et chauffage</h2>
+    <p class="chapo">Du joint qui goutte à la rénovation complète, une seule équipe s’occupe de tout.</p>
+    <ul>
+      <li class="fondu"><svg class="i" aria-hidden="true"><use href="#i-urgence"/></svg><h3>Dépannage urgence</h3><p>Dégât des eaux, WC bouchés, robinet cassé : nous arrivons sous 2 h, sept jours sur sept.</p><strong>à partir de <b>89 €</b></strong></li>
+      <li class="fondu"><svg class="i" aria-hidden="true"><use href="#i-fuite"/></svg><h3>Recherche de fuite</h3><p>Caméra thermique et gaz traceur pour localiser la fuite sans casser vos murs.</p><strong>à partir de <b>149 €</b></strong></li>
+      <li class="fondu"><svg class="i" aria-hidden="true"><use href="#i-bain"/></svg><h3>Installation salle de bain</h3><p>Douche à l’italienne, baignoire, vasque et robinetterie, posées et raccordées.</p><strong>à partir de <b>2 900 €</b></strong></li>
+      <li class="fondu"><svg class="i" aria-hidden="true"><use href="#i-ballon"/></svg><h3>Chauffe-eau</h3><p>Réparation, détartrage ou remplacement en 24 h, électrique ou thermodynamique.</p><strong>à partir de <b>119 €</b></strong></li>
+      <li class="fondu"><svg class="i" aria-hidden="true"><use href="#i-radiateur"/></svg><h3>Chauffage</h3><p>Entretien de chaudière, désembouage, pose de radiateurs et de pompes à chaleur.</p><strong>à partir de <b>129 €</b></strong></li>
+      <li class="fondu"><svg class="i" aria-hidden="true"><use href="#i-maison"/></svg><h3>Rénovation complète</h3><p>Réseaux d’eau et de chauffage remis à neuf, coordonnés avec vos autres artisans.</p><strong>à partir de <b>4 500 €</b></strong></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 6. Tarifs ========== -->
+<section class="section blanc tarifs" id="tarifs">
+  <div class="conteneur">
+    <div>
+      <h2>Des tarifs transparents</h2>
+      <p class="chapo">Ces prix TTC sont indicatifs et comprennent le déplacement à Bordeaux. Le montant définitif figure sur votre devis, signé avant tout travail.</p>
+      <p class="garantie">Devis gratuit et sans engagement</p>
+      <a class="btn btn-orange" href="#devis">Obtenir mon devis</a>
+    </div>
+    <table>
+      <thead><tr><th scope="col">Prestation</th><th scope="col">Prix TTC</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Débouchage de canalisation<span>Évier, lavabo ou WC, environ 1 h</span></th><td>dès 89 €</td></tr>
+        <tr><th scope="row">Remplacement d’un robinet<span>Hors fourniture du mitigeur</span></th><td>dès 95 €</td></tr>
+        <tr><th scope="row">Recherche de fuite non destructive<span>Rapport pour l’assurance compris</span></th><td>dès 149 €</td></tr>
+        <tr><th scope="row">Entretien annuel de chaudière gaz<span>Attestation remise le jour même</span></th><td>dès 129 €</td></tr>
+        <tr><th scope="row">Remplacement de chauffe-eau 200 L<span>Appareil, pose et reprise de l’ancien</span></th><td>dès 890 €</td></tr>
+        <tr><th scope="row">Douche à l’italienne<span>Receveur, paroi et robinetterie</span></th><td>dès 2 900 €</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ========== 7. Déroulement ========== -->
+<section class="section etapes" id="etapes">
+  <div class="conteneur">
+    <h2>Comment ça se passe</h2>
+    <ol>
+      <li><h3>Appel</h3><p>Vous décrivez le problème à un plombier, qui vous donne un créneau tout de suite.</p></li>
+      <li><h3>Diagnostic</h3><p>Nous venons sur place, contrôlons l’installation et vous expliquons la panne.</p></li>
+      <li><h3>Devis</h3><p>Vous recevez un prix ferme et détaillé. Rien ne démarre sans votre accord.</p></li>
+      <li><h3>Intervention</h3><p>Nous réparons, testons avec vous et laissons les lieux propres.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== 8. Réalisations ========== -->
+<section class="section" id="realisations">
+  <div class="conteneur">
+    <h2>Nos réalisations, avant et après</h2>
+    <p class="chapo">Faites glisser le curseur sur chaque photo pour comparer.</p>
+    <div class="chantiers">
+      <article class="fondu">
+        <div class="comparateur">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=75" alt="Salle de bain familiale à Talence, après travaux">
+          <div class="avant"><img loading="lazy" src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=75" alt="Salle de bain familiale à Talence, avant travaux"></div>
+          <span class="etiq g">Avant</span><span class="etiq d">Après</span><span class="barre"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Salle de bain familiale à Talence">
+        </div>
+        <h3>Salle de bain familiale à Talence</h3><p>Baignoire remplacée par une douche vitrée, double vasque et sol neuf. Six jours de travaux.</p>
+      </article>
+      <article class="fondu">
+        <div class="comparateur">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1000&q=75" alt="Suite parentale au Bouscat, après travaux">
+          <div class="avant"><img loading="lazy" src="https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1000&q=75" alt="Suite parentale au Bouscat, avant travaux"></div>
+          <span class="etiq g">Avant</span><span class="etiq d">Après</span><span class="barre"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Suite parentale au Bouscat">
+        </div>
+        <h3>Suite parentale au Bouscat</h3><p>Baignoire îlot, robinetterie encastrée et réseau d’eau refait. Neuf jours de travaux.</p>
+      </article>
+      <article class="fondu">
+        <div class="comparateur">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=1000&q=75" alt="Salle d'eau à Mérignac, après travaux">
+          <div class="avant"><img loading="lazy" src="https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=1000&q=75" alt="Salle d'eau à Mérignac, avant travaux"></div>
+          <span class="etiq g">Avant</span><span class="etiq d">Après</span><span class="barre"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Salle d'eau à Mérignac">
+        </div>
+        <h3>Salle d’eau à Mérignac</h3><p>Douche à l’italienne, WC suspendus et deux vasques à poser. Sept jours de travaux.</p>
+      </article>
+      <article class="fondu">
+        <div class="comparateur">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=1000&q=75" alt="Meuble double vasque aux Chartrons, après travaux">
+          <div class="avant"><img loading="lazy" src="https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=1000&q=75" alt="Meuble double vasque aux Chartrons, avant travaux"></div>
+          <span class="etiq g">Avant</span><span class="etiq d">Après</span><span class="barre"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après : Meuble double vasque aux Chartrons">
+        </div>
+        <h3>Meuble double vasque aux Chartrons</h3><p>Arrivées d’eau déplacées, mitigeurs muraux et meuble en chêne. Trois jours de travaux.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. Avis ========== -->
+<section class="section blanc avis" id="avis">
+  <div class="conteneur">
+    <h2>Ce que disent nos clients</h2>
+    <p class="chapo">4,9/5 en moyenne sur 380 avis.</p>
+    <ul>
+      <li class="fondu"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Fuite sous l’évier un dimanche matin. J’ai appelé à 9 h, le plombier était là à 10 h 20 et tout était réparé avant midi, au prix annoncé par téléphone. »</blockquote><p>Sophie <span>Chartrons, dépannage urgence</span></p></li>
+      <li class="fondu"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Ils ont transformé notre vieille baignoire en douche à l’italienne en six jours. Chantier propre chaque soir, et un interlocuteur unique du début à la fin. »</blockquote><p>Marc <span>Caudéran, salle de bain</span></p></li>
+      <li class="fondu"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Un autre artisan voulait changer tout le chauffe-eau. AquaPro a remplacé une seule pièce pour 140 €. C’est rare, une telle honnêteté. »</blockquote><p>Nadia <span>Saint-Michel, chauffe-eau</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 10. Zone d'intervention ========== -->
+<section class="section zone" id="zone">
+  <div class="conteneur">
+    <div>
+      <h2>Zone d’intervention</h2>
+      <p class="chapo">Nous nous déplaçons à Bordeaux et dans un rayon de 30 km. Votre commune n’est pas dans la liste ? Appelez-nous, nous vous répondrons tout de suite.</p>
+    </div>
+    <ul>
+      <li>Mérignac</li><li>Pessac</li><li>Talence</li><li>Bègles</li><li>Villenave-d’Ornon</li><li>Gradignan</li><li>Le Bouscat</li><li>Bruges</li><li>Eysines</li><li>Blanquefort</li><li>Cenon</li><li>Lormont</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 11. Demande de devis ========== -->
+<section class="section devis sombre" id="devis">
+  <div class="conteneur">
+    <div>
+      <h2>Demandez votre devis gratuit</h2>
+      <p class="chapo">Nous vous rappelons dans l’heure en journée. Pour une fuite en cours, coupez l’arrivée d’eau et appelez directement.</p>
+      <a class="gros-tel" href="tel:+33556000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>05 56 00 00 00</a>
+    </div>
+    <div class="carte-form">
+      <form id="form-devis" novalidate>
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" aria-describedby="e-nom" required><span class="erreur" id="e-nom"></span></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" aria-describedby="e-tel" required><span class="erreur" id="e-tel"></span></div>
+        <div class="champ plein"><label for="type">Type d’intervention</label><select id="type" name="type" aria-describedby="e-type" required><option value="">Choisissez dans la liste</option><option>Dépannage</option><option>Recherche de fuite</option><option>Salle de bain</option><option>Chauffe-eau</option><option>Chauffage</option><option>Rénovation complète</option></select><span class="erreur" id="e-type"></span></div>
+        <div class="champ plein"><label for="description">Description du problème</label><textarea id="description" name="description" aria-describedby="e-description" required></textarea><span class="erreur" id="e-description"></span></div>
+        <fieldset class="champ plein"><legend>Est-ce urgent ?</legend><div class="choix"><label><input type="radio" name="urgence" value="oui">Oui</label><label><input type="radio" name="urgence" value="non" checked>Non</label></div></fieldset>
+        <button class="btn btn-orange plein" type="submit">Envoyer ma demande</button>
+      </form>
+      <div class="confirmation" id="confirmation" tabindex="-1" hidden>
+        <svg class="i" aria-hidden="true"><use href="#i-rond"/></svg>
+        <h3 id="conf-titre"></h3>
+        <p id="conf-texte"></p>
+        <a class="btn btn-orange" href="tel:+33556000000" id="conf-appel"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>Appeler maintenant</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 12. FAQ ========== -->
+<section class="section blanc faq" id="faq">
+  <div class="conteneur">
+    <h2>Questions fréquentes</h2>
+    <div class="faq-liste">
+      <div class="faq-item">
+        <h3><button type="button" aria-expanded="true" aria-controls="faq-0">Sous quel délai pouvez-vous intervenir ?<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg></button></h3>
+        <div class="faq-rep ouvert" id="faq-0"><div><p>Pour une urgence à Bordeaux et en proche banlieue, nous arrivons sous 2 h. Pour des travaux planifiés, comptez en général trois à dix jours selon la saison.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" aria-expanded="false" aria-controls="faq-1">Le devis est-il vraiment gratuit ?<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg></button></h3>
+        <div class="faq-rep" id="faq-1"><div><p>Oui, le devis est gratuit et sans engagement, déplacement compris dans toute notre zone. Il reste valable trois mois.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" aria-expanded="false" aria-controls="faq-2">Quelle garantie sur les travaux ?<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg></button></h3>
+        <div class="faq-rep" id="faq-2"><div><p>Nos installations sont couvertes par la garantie décennale pendant 10 ans. Les petites réparations et les pièces posées sont garanties deux ans.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" aria-expanded="false" aria-controls="faq-3">Quels moyens de paiement acceptez-vous ?<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg></button></h3>
+        <div class="faq-rep" id="faq-3"><div><p>Carte bancaire, virement, chèque et espèces. Pour les travaux de plus de 1 000 €, vous pouvez régler en trois fois sans frais.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" aria-expanded="false" aria-controls="faq-4">Intervenez-vous la nuit et le week-end ?<svg class="i" aria-hidden="true"><use href="#i-bas"/></svg></button></h3>
+        <div class="faq-rep" id="faq-4"><div><p>Oui, une équipe d’astreinte répond 7j/7, jour et nuit. Une majoration s’applique après 20 h, le dimanche et les jours fériés. Elle vous est toujours annoncée au téléphone.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== 13. Bouton d'appel flottant (mobile) ========== -->
+<div class="flottant"><a class="btn btn-orange" href="tel:+33556000000"><svg class="i" aria-hidden="true"><use href="#i-tel"/></svg>Appeler le 05 56 00 00 00</a></div>
+
+<!-- ========== 14. Pied de page ========== -->
+<footer class="pied sombre" id="contact">
+  <div class="conteneur">
+    <div class="haut">
+      <div><a class="logo" href="#accueil"><svg aria-hidden="true"><use href="#i-goutte"/></svg>AquaPro Services</a><p>Plomberie et chauffage à Bordeaux depuis 15 ans.</p></div>
+      <div><h3>Contact</h3><address>27 rue des Fontainiers<br>33000 Bordeaux<br><a href="tel:+33556000000">05 56 00 00 00</a><br><a href="mailto:contact@aquapro-services.example">Nous écrire</a></address></div>
+      <div><h3>Horaires</h3><p>Lundi au vendredi : 8h–19h<br>Samedi : 9h–17h<br>Urgences : 7j/7, jour et nuit</p></div>
+      <div><h3>Plan du site</h3><ul><li><a href="#services">Services</a></li><li><a href="#tarifs">Tarifs</a></li><li><a href="#realisations">Réalisations</a></li><li><a href="#faq">Questions fréquentes</a></li></ul></div>
+    </div>
+    <div class="bas"><span>© <span id="annee">2026</span> AquaPro Services, entreprise fictive. SIRET : 000 000 000 00000</span><span>Site de démonstration réalisé par Senak Web</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ========== Menu mobile ========== */
+  const burger = $('#burger'), menu = $('#menu');
+  const basculer = (ouvrir) => {
+    menu.classList.toggle('ouvert', ouvrir);
+    burger.setAttribute('aria-expanded', ouvrir);
+    burger.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  burger.addEventListener('click', () => basculer(!menu.classList.contains('ouvert')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) basculer(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('ouvert')) { basculer(false); burger.focus(); }
+  });
+
+  /* ========== Apparition au défilement ========== */
+  const obs = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$('.fondu').forEach((el) => obs.observe(el));
+
+  /* ========== Comparateurs avant / après ========== */
+  $$('.comparateur input').forEach((curseur) => curseur.addEventListener('input', () => {
+    curseur.parentElement.style.setProperty('--p', curseur.value + '%');
+  }));
+
+  /* ========== FAQ en accordéon ========== */
+  const questions = $$('.faq-item button');
+  questions.forEach((q) => q.addEventListener('click', () => {
+    const ouvrir = q.getAttribute('aria-expanded') !== 'true';
+    questions.forEach((autre) => {
+      const actif = autre === q && ouvrir;
+      autre.setAttribute('aria-expanded', actif);
+      document.getElementById(autre.getAttribute('aria-controls')).classList.toggle('ouvert', actif);
+    });
+  }));
+
+  /* ========== Demande de devis : contrôle et confirmation ========== */
+  const form = $('#form-devis'), conf = $('#confirmation');
+  const regles = {
+    nom: (v) => v.trim().length > 1 ? '' : 'Indiquez votre nom.',
+    tel: (v) => /^(\+33|0)[1-9]\d{8}$/.test(v.replace(/[\s.\-()]/g, '')) ? '' : 'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.',
+    type: (v) => v ? '' : 'Choisissez un type d’intervention.',
+    description: (v) => v.trim().length > 9 ? '' : 'Décrivez le problème en quelques mots.'
+  };
+  const verifier = (id) => {
+    const champ = document.getElementById(id), texte = regles[id](champ.value);
+    $('#e-' + id).textContent = texte;
+    champ.setAttribute('aria-invalid', !!texte);
+    return !texte;
+  };
+  Object.keys(regles).forEach((id) => document.getElementById(id).addEventListener('change', () => verifier(id)));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!Object.keys(regles).map(verifier).every(Boolean)) { $('[aria-invalid="true"]', form).focus(); return; }
+    const d = new FormData(form), urgent = d.get('urgence') === 'oui';
+    $('#conf-titre').textContent = `Merci ${d.get('nom').trim()}, c’est bien noté`;
+    $('#conf-texte').textContent = urgent
+      ? `Votre demande est marquée comme urgente. Un plombier vous rappelle au ${d.get('tel').trim()} dans les minutes qui viennent. Si l’eau coule encore, appelez-nous sans attendre.`
+      : `Un plombier vous rappelle au ${d.get('tel').trim()} dans l’heure en journée pour préparer votre devis gratuit (${d.get('type').toLowerCase()}).`;
+    $('#conf-appel').hidden = !urgent;
+    form.hidden = true;
+    conf.hidden = false;
+    conf.focus();
+  });
+
+  $('#annee').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>

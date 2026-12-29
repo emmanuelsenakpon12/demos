@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Olive – Restaurant de cuisine française moderne à Lyon</title>
+<meta name="description" content="Maison Olive, restaurant de cuisine française moderne à Lyon 2e. Produits frais du marché, plats faits maison, options végétariennes et terrasse. Réservez votre table en ligne.">
+<meta name="theme-color" content="#3E4A2E">
+<meta property="og:type" content="restaurant">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Maison Olive – Cuisine française moderne à Lyon">
+<meta property="og:description" content="Produits frais du marché, plats faits maison et terrasse au cœur de Lyon.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=75">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233E4A2E'/%3E%3Cellipse cx='16' cy='17' rx='6' ry='8' fill='%23C6A15B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<!-- Données structurées : restaurant -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Maison Olive",
+  "description": "Cuisine française moderne à Lyon : produits frais du marché, plats faits maison, terrasse.",
+  "image": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=75",
+  "servesCuisine": ["Française", "Végétarienne"],
+  "priceRange": "€€",
+  "telephone": "+33465712048",
+  "email": "bonjour@maison-olive.example",
+  "acceptsReservations": true,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "14 rue des Oliviers-Blancs",
+    "postalCode": "69002",
+    "addressLocality": "Lyon",
+    "addressCountry": "FR"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "12:00", "closes": "14:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "19:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "14:30" }
+  ],
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "bestRating": "5", "reviewCount": "640" }
+}
+</script>
+
+<style>
+/* ========== Variables et base ========== */
+:root {
+  --olive: #3E4A2E;
+  --olive-fonce: #2F3923;
+  --creme: #FAF6EE;
+  --creme-2: #F1EADC;
+  --dore: #C6A15B;
+  --dore-clair: #D9BC82;
+  --charbon: #23201B;
+  --gris: #5F594E;
+  --rayon: 20px;
+  --ombre: 0 18px 44px -18px rgba(35, 32, 27, .28);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--creme); color: var(--charbon); font: 400 1.0625rem/1.7 var(--sans); }
+body.fige { overflow: hidden; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem); color: var(--olive); }
+a { color: inherit; }
+a[href^="tel:"] { white-space: nowrap; }
+[hidden] { display: none !important; }
+#confirmation:focus { outline: none !important; }
+.conteneur { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.section { padding-block: clamp(72px, 10vw, 132px); }
+.chapo { max-width: 56ch; margin-top: 18px; color: var(--gris); }
+:focus-visible { outline: 3px solid var(--dore); outline-offset: 3px; border-radius: 6px; }
+.evitement { position: absolute; left: 16px; top: -80px; z-index: 100; padding: 12px 20px; background: var(--charbon); color: #fff; border-radius: 0 0 12px 12px; }
+.evitement:focus { top: 0; }
+
+/* ========== Boutons ========== */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; border: 1.5px solid transparent; border-radius: 999px; background: none; font: 600 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer; transition: background .25s, color .25s, transform .25s; }
+.btn:active { transform: scale(.98); }
+.btn-dore { background: var(--dore); color: var(--charbon); }
+.btn-dore:hover { background: var(--dore-clair); }
+.btn-clair { border-color: rgba(255, 255, 255, .7); color: #fff; }
+.btn-clair:hover { background: #fff; color: var(--charbon); }
+.btn-olive { border-color: var(--olive); color: var(--olive); }
+.btn-olive:hover { background: var(--olive); color: #fff; }
+
+/* ========== Navigation ========== */
+.entete { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background .3s, color .3s, box-shadow .3s; }
+.entete.pleine { background: var(--creme); color: var(--charbon); box-shadow: 0 1px 0 rgba(35, 32, 27, .1); }
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px; }
+.logo { font: 600 1.5rem/1 var(--serif); text-decoration: none; white-space: nowrap; }
+.menu { display: flex; align-items: center; gap: 28px; }
+.menu ul { display: flex; gap: 26px; }
+.menu li a { display: block; padding: 10px 0; font-size: .9688rem; font-weight: 500; text-decoration: none; white-space: nowrap; background: linear-gradient(var(--dore), var(--dore)) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size .3s; }
+.menu li a:hover { background-size: 100% 2px; }
+.menu .btn { min-height: 46px; padding: 10px 22px; font-size: .9688rem; white-space: nowrap; }
+.burger { display: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.burger span { display: block; width: 26px; height: 2px; margin: 6px auto; background: currentColor; transition: transform .3s; }
+.burger[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* ========== Accueil ========== */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: 100vh; min-height: 100svh; padding: 130px 0 clamp(56px, 9vh, 104px); color: #fff; background: var(--charbon); overflow: hidden; }
+.hero > img { position: absolute; inset: 0; object-position: 62% 50%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, rgba(28, 25, 20, .72), rgba(28, 25, 20, .45) 45%, transparent 75%), linear-gradient(to top, rgba(28, 25, 20, .8), rgba(28, 25, 20, .15) 62%, rgba(28, 25, 20, .5)); }
+.hero .conteneur { position: relative; z-index: 1; }
+.hero h1 { max-width: 12ch; font-size: clamp(2.625rem, 1.5rem + 4.6vw, 5rem); line-height: 1.05; }
+.hero p { max-width: 46ch; margin-top: 22px; font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem); }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.hero .note { margin-top: 30px; font-size: 1rem; font-weight: 500; }
+.note b { color: var(--dore-clair); }
+
+/* ========== Réassurance ========== */
+.atouts { background: var(--olive); color: var(--creme); }
+.atouts ul { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px 32px; padding-block: 30px; }
+.atouts li { display: flex; align-items: center; gap: 14px; font-weight: 500; }
+.atouts svg { flex: none; width: 30px; height: 30px; stroke: var(--dore-clair); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ========== Histoire ========== */
+.histoire .conteneur { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(36px, 6vw, 88px); }
+.histoire p + p { margin-top: 18px; }
+.histoire h2 + p { margin-top: 26px; }
+.photo { border-radius: var(--rayon); overflow: hidden; box-shadow: var(--ombre); }
+.histoire .photo { aspect-ratio: 5 / 5.4; }
+
+/* ========== La Carte ========== */
+.carte { background: #fff; }
+.onglets { display: inline-flex; gap: 4px; margin-top: 34px; padding: 5px; background: var(--creme-2); border-radius: 999px; }
+.onglets button { min-height: 46px; padding: 8px 26px; border: 0; border-radius: 999px; background: none; color: var(--charbon); font: 500 1rem var(--sans); cursor: pointer; transition: background .25s, color .25s; }
+.onglets button[aria-selected="true"] { background: var(--olive); color: #fff; }
+.panneau { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: clamp(32px, 5vw, 72px); margin-top: 42px; }
+.panneau .photo { position: sticky; top: 104px; height: min(620px, 76vh); }
+.plat { padding-block: 17px; border-bottom: 1px solid var(--creme-2); }
+.plat:first-child { padding-top: 0; }
+.plat div { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.plat h3 { font-size: 1.25rem; line-height: 1.3; }
+.plat .prix { font-weight: 600; white-space: nowrap; color: var(--olive); font-variant-numeric: tabular-nums; }
+.plat p { max-width: 58ch; color: var(--gris); font-size: .9688rem; line-height: 1.55; margin-top: 3px; }
+.signature { display: inline-block; margin-top: 8px; padding: 3px 12px; border-radius: 999px; background: var(--dore); color: var(--charbon); font-size: .8125rem; font-weight: 600; }
+
+/* ========== Menus ========== */
+.menus { display: grid; grid-template-columns: 1fr 1.25fr; gap: 24px; margin-top: 44px; }
+.formule { padding: clamp(28px, 4vw, 52px); border-radius: var(--rayon); background: var(--creme-2); }
+.formule.sombre { background: var(--olive); color: var(--creme); }
+.formule header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; }
+.formule h3 { font-size: 1.75rem; }
+.formule .montant { font: 500 2.75rem/1 var(--serif); color: var(--olive); }
+.sombre .montant { color: var(--dore-clair); }
+.formule ul { margin-top: 26px; }
+.formule li { padding-block: 13px; border-top: 1px solid rgba(35, 32, 27, .14); }
+.sombre li { border-color: rgba(250, 246, 238, .2); }
+.formule small { display: block; margin-top: 18px; font-size: .9375rem; }
+
+/* ========== Le Chef ========== */
+.chef { background: var(--charbon); color: var(--creme); }
+.chef .conteneur { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 6vw, 88px); align-items: center; }
+.chef h2 { color: #fff; }
+.chef .photo { aspect-ratio: 4 / 5; }
+.chef .photo img { object-position: 52% 50%; }
+.chef .intro { margin-top: 20px; color: #D8D1C3; }
+.parcours { margin-top: 34px; }
+.parcours li { display: grid; grid-template-columns: 76px 1fr; gap: 20px; padding-block: 16px; border-top: 1px solid rgba(250, 246, 238, .18); }
+.parcours b { font: 500 1.375rem/1.3 var(--serif); color: var(--dore-clair); }
+.chef blockquote { margin-top: 30px; font: italic 500 clamp(1.375rem, 1.1rem + 1vw, 1.75rem)/1.4 var(--serif); }
+.chef cite { display: block; margin-top: 12px; font: 500 1rem var(--sans); color: var(--dore-clair); }
+
+/* ========== Galerie ========== */
+.grille { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(170px, 20vw, 260px); gap: 16px; margin-top: 44px; }
+.grille figure { border-radius: var(--rayon); overflow: hidden; }
+.grille img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.grille figure:hover img { transform: scale(1.08); }
+.grille .large { grid-column: span 2; }
+.grille .grand { grid-column: span 2; grid-row: span 2; }
+
+/* ========== Avis ========== */
+.avis { background: var(--creme-2); }
+.avis ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px; }
+.avis li { display: flex; flex-direction: column; padding: 32px; border-radius: var(--rayon); background: #fff; }
+.avis .etoiles { color: #8F6A24; letter-spacing: 3px; }
+.avis blockquote { margin: 14px 0 24px; }
+.avis li p { margin-top: auto; font-weight: 600; }
+.avis li p span { display: block; font-weight: 400; font-size: .9375rem; color: var(--gris); }
+
+/* ========== Réservation ========== */
+.resa .conteneur { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(36px, 6vw, 88px); align-items: start; }
+.carte-form { padding: clamp(24px, 4vw, 48px); background: #fff; border-radius: var(--rayon); box-shadow: var(--ombre); }
+#form-resa { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.champ { display: grid; gap: 7px; align-content: start; min-width: 0; }
+.plein { grid-column: 1 / -1; }
+label { font-weight: 500; font-size: .9688rem; }
+input, select, textarea { width: 100%; min-width: 0; min-height: 52px; padding: 12px 16px; border: 1px solid #8D8675; border-radius: 12px; background: var(--creme); color: var(--charbon); font: 400 1rem/1.4 var(--sans); }
+textarea { min-height: 104px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--dore); outline-offset: 0; border-color: var(--olive); border-radius: 12px; }
+[aria-invalid="true"] { border-color: #A3341F; }
+.erreur { color: #A3341F; font-size: .9063rem; line-height: 1.4; }
+.erreur:empty { display: none; }
+.aide { font-size: .9063rem; color: var(--gris); }
+.confirmation { text-align: center; padding-block: 28px; }
+.confirmation svg { width: 68px; height: 68px; margin-inline: auto; display: block; fill: none; stroke: var(--olive); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.confirmation h3 { margin-top: 20px; font-size: 1.875rem; color: var(--olive); }
+.confirmation p { margin: 14px auto 26px; max-width: 42ch; }
+
+/* ========== Contact ========== */
+.contact { background: #fff; }
+.contact .conteneur { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: clamp(32px, 5vw, 72px); }
+.contact h3 { margin-bottom: 14px; font-size: 1.375rem; color: var(--olive); }
+.contact address { font-style: normal; }
+.contact address + .btn { margin-top: 22px; }
+.horaires { width: 100%; border-collapse: collapse; }
+.horaires th, .horaires td { padding: 9px 0; border-bottom: 1px solid var(--creme-2); text-align: left; font-weight: 400; vertical-align: top; }
+.horaires td { text-align: right; font-variant-numeric: tabular-nums; }
+.horaires .auj th, .horaires .auj td { font-weight: 600; color: var(--olive); }
+
+/* ========== Pied de page ========== */
+.pied { padding-block: 64px 32px; background: var(--olive-fonce); color: #E4E0D2; }
+.pied .haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 36px 64px; }
+.pied .haut > div:first-child { max-width: 34ch; }
+.pied .logo { display: block; margin-bottom: 16px; color: #fff; font-size: 1.875rem; }
+.pied ul { display: grid; gap: 4px; align-content: start; }
+.pied li a, .lien { display: inline-block; padding: 5px 0; text-decoration: none; }
+.pied li a:hover, .lien:hover { text-decoration: underline; text-underline-offset: 4px; }
+.pied .liens { display: grid; grid-template-columns: repeat(3, auto); gap: 0 48px; }
+.lien { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.pied .bas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(250, 246, 238, .2); font-size: .9375rem; }
+dialog { width: min(620px, 100% - 32px); max-height: 84vh; padding: clamp(24px, 5vw, 44px); border: 0; border-radius: var(--rayon); background: var(--creme); color: var(--charbon); }
+dialog::backdrop { background: rgba(35, 32, 27, .6); }
+dialog h2 { font-size: 1.75rem; }
+dialog p { margin-top: 14px; }
+dialog .btn { margin-top: 24px; }
+
+/* ========== Apparition au défilement ========== */
+.js .fondu { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s ease; }
+.js .fondu.visible { opacity: 1; transform: none; }
+
+/* ========== Adaptation aux écrans ========== */
+@media (max-width: 1060px) {
+  .burger { display: block; margin-right: -10px; }
+  .menu { position: fixed; inset: 76px 0 0; flex-direction: column; align-items: stretch; gap: 28px; padding: 24px 20px 40px; background: var(--creme); color: var(--charbon); overflow-y: auto; visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+  .menu.ouvert { visibility: visible; opacity: 1; }
+  .menu ul { flex-direction: column; gap: 0; }
+  .menu li a { padding: 15px 0; font: 500 1.5rem/1.3 var(--serif); border-bottom: 1px solid var(--creme-2); }
+  .menu .btn { min-height: 54px; }
+  .atouts ul { grid-template-columns: 1fr 1fr; justify-content: stretch; }
+}
+@media (max-width: 860px) {
+  .histoire .conteneur, .panneau, .menus, .chef .conteneur, .resa .conteneur, .avis ul, .contact .conteneur { grid-template-columns: minmax(0, 1fr); }
+  .histoire .photo { aspect-ratio: 4 / 3; }
+  .panneau .photo { position: static; height: 240px; }
+  .chef .photo { aspect-ratio: 1; }
+  .grille { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; gap: 12px; }
+}
+@media (max-width: 560px) {
+  .hero .actions .btn { width: 100%; }
+  .atouts ul { gap: 18px 16px; }
+  .atouts li { gap: 10px; font-size: .9375rem; line-height: 1.35; }
+  .onglets { display: flex; }
+  .onglets button { flex: 1; padding-inline: 8px; }
+  #form-resa { grid-template-columns: minmax(0, 1fr); }
+  .pied .liens { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .js .fondu { opacity: 1; transform: none; }
+}
+</style>
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- ========== 1. Navigation ========== -->
+<header class="entete" id="entete">
+  <div class="conteneur">
+    <a class="logo" href="#accueil">Maison Olive</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <ul>
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#carte">La Carte</a></li>
+        <li><a href="#chef">Le Chef</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#avis">Avis</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn btn-dore" href="#reservation">Réserver une table</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ========== 2. Accueil ========== -->
+<section class="hero" id="accueil">
+  <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=75" srcset="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1920&q=75 1920w" sizes="100vw" alt="Assiette gastronomique servie sur une table dressée, verres à vin et lumière tamisée" fetchpriority="high">
+  <div class="conteneur">
+    <h1>La cuisine française, en toute simplicité</h1>
+    <p>Au cœur de la Presqu’île de Lyon, une table de saison où le marché du matin décide de l’assiette du soir.</p>
+    <div class="actions">
+      <a class="btn btn-dore" href="#reservation">Réserver une table</a>
+      <a class="btn btn-clair" href="#carte">Découvrir la carte</a>
+    </div>
+    <p class="note"><b aria-hidden="true">★</b> 4,9/5 — 640 avis</p>
+  </div>
+</section>
+
+<!-- ========== 3. Réassurance ========== -->
+<section class="atouts" aria-label="Nos engagements">
+  <ul class="conteneur">
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 13h22l-2.5 13h-17zM10 13l5-8M22 13l-5-8M13 18v4M19 18v4"/></svg>Produits frais du marché</li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 17a5.500 5.500 0 0 1 1-10.900 7 7 0 0 1 12 0A5.500 5.500 0 0 1 23 17v10H9zM9 22h14"/></svg>Fait maison</li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27C6 13 13 6 27 5c0 14-6 20-16 20M6 27c3-7 8-11 13-13"/></svg>Options végétariennes</li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 14C6 8 11 5 16 5s10 3 12 9zM16 14v13M10 27h12"/></svg>Terrasse</li>
+  </ul>
+</section>
+
+<!-- ========== 4. Notre histoire ========== -->
+<section class="section histoire" id="histoire">
+  <div class="conteneur">
+    <div class="fondu">
+      <h2>Notre histoire</h2>
+      <p>Maison Olive est née en 2014 dans un ancien atelier de soyeux, avec douze tables, un fourneau d’occasion et une idée simple : cuisiner comme on reçoit ses amis, avec de très beaux produits et sans cérémonie.</p>
+      <p>Le nom vient de l’olivier que la grand-mère de Julien avait planté dans la cour. Il est toujours là, au milieu de la terrasse, et ses branches ont vu passer quelques demandes en mariage.</p>
+      <p>Chaque matin, nous sommes sur les quais de Saône pour choisir les légumes, les fromages et la pêche du jour. Le reste se joue en cuisine : les fonds, le pain et les glaces, tout est préparé ici.</p>
+    </div>
+    <div class="photo fondu"><img loading="lazy" src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=1100&q=75" alt="Salle du restaurant : banquette vert d'eau, nappes blanches et grandes plantes"></div>
+  </div>
+</section>
+
+<!-- ========== 5. La Carte ========== -->
+<section class="section carte" id="carte">
+  <div class="conteneur">
+    <h2>La Carte</h2>
+    <p class="chapo">Elle change avec les saisons, environ toutes les six semaines. Dites-nous vos allergies à la réservation, nous adaptons volontiers.</p>
+    <div class="onglets" role="tablist" aria-label="Catégories de la carte">
+      <button type="button" role="tab" id="t-entrees" aria-controls="p-entrees" aria-selected="true">Entrées</button>
+      <button type="button" role="tab" id="t-plats" aria-controls="p-plats" aria-selected="false" tabindex="-1">Plats</button>
+      <button type="button" role="tab" id="t-desserts" aria-controls="p-desserts" aria-selected="false" tabindex="-1">Desserts</button>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-entrees" aria-labelledby="t-entrees" tabindex="0">
+      <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=75" alt="Salade composée d'herbes, fromage frais et noix"></div>
+      <div>
+        <article class="plat"><div><h3>Œuf parfait aux cèpes</h3><span class="prix">14 €</span></div><p>Œuf cuit à 64 °C, crème de cèpes, noisettes torréfiées</p><span class="signature">Signature du chef</span></article>
+        <article class="plat"><div><h3>Velouté de potimarron</h3><span class="prix">9 €</span></div><p>Châtaignes d’Ardèche, huile de courge, crème crue</p></article>
+        <article class="plat"><div><h3>Pâté en croûte de Julien</h3><span class="prix">15 €</span></div><p>Volaille, foie gras et pistaches, pickles de saison</p></article>
+        <article class="plat"><div><h3>Salade de chèvre frais</h3><span class="prix">12 €</span></div><p>Herbes du jardin, noix du Dauphiné, olives, vinaigrette au miel</p></article>
+        <article class="plat"><div><h3>Gravlax de truite des Alpes</h3><span class="prix">16 €</span></div><p>Betterave, crème de raifort, aneth</p></article>
+        <article class="plat"><div><h3>Poireaux vinaigrette</h3><span class="prix">11 €</span></div><p>Poireaux fondants, œuf mimosa, moutarde ancienne</p></article>
+        <article class="plat"><div><h3>Ravioles du Royans</h3><span class="prix">13 €</span></div><p>Bouillon de comté, poivre de Timut, ciboulette</p></article>
+        <article class="plat"><div><h3>Soupe à l’oignon gratinée</h3><span class="prix">10 €</span></div><p>Pain au levain, comté affiné 18 mois</p></article>
+      </div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-plats" aria-labelledby="t-plats" tabindex="0" hidden>
+      <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=75" alt="Poisson rôti sur épinards et salsa de légumes"></div>
+      <div>
+        <article class="plat"><div><h3>Suprême de volaille de Bresse</h3><span class="prix">29 €</span></div><p>Jus au vin jaune, morilles, pommes grenailles</p><span class="signature">Signature du chef</span></article>
+        <article class="plat"><div><h3>Truite rôtie, beurre blanc</h3><span class="prix">26 €</span></div><p>Épinards, dés de légumes croquants, verjus</p></article>
+        <article class="plat"><div><h3>Quenelle de brochet</h3><span class="prix">23 €</span></div><p>Sauce Nantua, riz de Camargue</p></article>
+        <article class="plat"><div><h3>Filet de bœuf du Charolais</h3><span class="prix">34 €</span></div><p>Pommes Anna, échalotes confites, jus corsé</p></article>
+        <article class="plat"><div><h3>Épaule d’agneau de sept heures</h3><span class="prix">28 €</span></div><p>Haricots coco, ail doux, romarin</p></article>
+        <article class="plat"><div><h3>Risotto de petit épeautre</h3><span class="prix">21 €</span></div><p>Courge rôtie, sauge, tomme de Savoie (végétarien)</p></article>
+        <article class="plat"><div><h3>Gratin de cardons à la moelle</h3><span class="prix">22 €</span></div><p>Recette lyonnaise, comté, croûtons au beurre</p></article>
+        <article class="plat"><div><h3>Chou-fleur rôti entier</h3><span class="prix">19 €</span></div><p>Crème de noisette, câpres, citron confit (végétarien)</p></article>
+      </div>
+    </div>
+    <div class="panneau" role="tabpanel" id="p-desserts" aria-labelledby="t-desserts" tabindex="0" hidden>
+      <div class="photo"><img loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=900&q=75" alt="Verrines de crème à la vanille et fraises"></div>
+      <div>
+        <article class="plat"><div><h3>Tarte fine au chocolat noir</h3><span class="prix">11 €</span></div><p>Chocolat 70 %, fleur de sel, glace au lait ribot</p></article>
+        <article class="plat"><div><h3>Crème vanille et fruits rouges</h3><span class="prix">9 €</span></div><p>Vanille de Madagascar, fruits marinés, sablé breton</p></article>
+        <article class="plat"><div><h3>Tarte aux pralines roses</h3><span class="prix">10 €</span></div><p>Pâte sucrée, crème épaisse d’Étrez</p></article>
+        <article class="plat"><div><h3>Baba au rhum</h3><span class="prix">12 €</span></div><p>Rhum ambré, chantilly peu sucrée, zeste d’orange</p></article>
+        <article class="plat"><div><h3>Île flottante</h3><span class="prix">9 €</span></div><p>Crème anglaise, caramel, amandes effilées</p></article>
+        <article class="plat"><div><h3>Poire pochée au safran</h3><span class="prix">10 €</span></div><p>Crumble de sarrasin, sorbet poire (sans gluten)</p></article>
+        <article class="plat"><div><h3>Profiteroles à partager</h3><span class="prix">14 €</span></div><p>Glace vanille, sauce chocolat chaude versée à table</p></article>
+        <article class="plat"><div><h3>Assiette de fromages</h3><span class="prix">13 €</span></div><p>Saint-marcellin, bleu de Gex, comté, confiture de cerises noires</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 6. Menus du jour ========== -->
+<section class="section" id="menus">
+  <div class="conteneur">
+    <h2>Le menu du jour</h2>
+    <div class="menus">
+      <article class="formule fondu">
+        <header><h3>Formule déjeuner</h3><p class="montant">19 €</p></header>
+        <ul>
+          <li>Entrée et plat, ou plat et dessert</li>
+          <li>Le plat du marché change chaque jour</li>
+          <li>Pain au levain de la maison et café offert</li>
+        </ul>
+        <small>Du mardi au vendredi, le midi.</small>
+      </article>
+      <article class="formule sombre fondu">
+        <header><h3>Menu dégustation</h3><p class="montant">49 €</p></header>
+        <ul>
+          <li>Œuf parfait, crème de cèpes et noisettes torréfiées</li>
+          <li>Truite des Alpes, beurre blanc au verjus</li>
+          <li>Suprême de volaille de Bresse, jus au vin jaune</li>
+          <li>Saint-marcellin affiné, chutney de poire</li>
+          <li>Tarte fine au chocolat noir et fleur de sel</li>
+        </ul>
+        <small>Cinq services, pour toute la table. Accord mets et vins : 26 €. Version végétarienne sur demande.</small>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7. Le Chef ========== -->
+<section class="section chef" id="chef">
+  <div class="conteneur">
+    <div class="photo fondu"><img loading="lazy" src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=900&q=75" alt="Le chef Julien Morel au passe, sous les lampes en cuivre"></div>
+    <div class="fondu">
+      <h2>Le Chef, Julien Morel</h2>
+      <p class="intro">Lyonnais d’origine et cuisinier depuis ses seize ans, Julien travaille court : peu d’ingrédients, des cuissons précises, des sauces qu’on finit au pain.</p>
+      <ol class="parcours">
+        <li><b>2003</b><span>Apprentissage dans un bouchon de la Croix-Rousse, où il apprend les sauces et la rigueur.</span></li>
+        <li><b>2009</b><span>Second de cuisine à Paris puis à Copenhague, il découvre le végétal et les fermentations.</span></li>
+        <li><b>2014</b><span>Retour à Lyon et ouverture de Maison Olive avec sa sœur Claire, sommelière.</span></li>
+      </ol>
+      <blockquote>« Un bon plat, c’est celui dont on se souvient sans avoir eu besoin de l’expliquer. »<cite>Julien Morel</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. Galerie ========== -->
+<section class="section" id="galerie">
+  <div class="conteneur">
+    <h2>Galerie</h2>
+    <div class="grille fondu">
+      <figure class="grand"><img loading="lazy" src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1000&q=75" alt="Poisson rôti sur lit d'épinards, salsa de légumes croquants"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=600&q=75" alt="Mains du cuisinier ciselant des herbes fraîches"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=75" alt="Verrines de crème vanille et fraises fraîches"></figure>
+      <figure class="large"><img loading="lazy" src="https://images.unsplash.com/photo-1587899897387-091ebd01a6b2?auto=format&fit=crop&w=900&q=75" alt="Table en bois dressée avec verres et sets tressés"></figure>
+      <figure class="large"><img loading="lazy" src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=900&q=75" alt="Cuisinier flambant une poêle au fourneau"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?auto=format&fit=crop&w=600&q=75" alt="Côte de porc rôtie, pommes et légumes verts"></figure>
+      <figure><img loading="lazy" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=600&q=75" alt="Convives trinquant avec des verres de vin rouge en terrasse"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 9. Avis ========== -->
+<section class="section avis" id="avis">
+  <div class="conteneur">
+    <h2>Ils sont passés à table</h2>
+    <ul>
+      <li class="fondu"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« L’œuf parfait aux cèpes vaut le déplacement à lui seul. Service attentionné, jamais pesant, et une vraie bonne adresse pour un anniversaire. »</blockquote><p>Camille <span>Dîner en couple, octobre</span></p></li>
+      <li class="fondu"><span class="etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« La formule du midi à 19 € est imbattable dans le quartier. J’y emmène mes clients depuis deux ans et personne n’a jamais été déçu. »</blockquote><p>Karim <span>Déjeuner d’affaires, novembre</span></p></li>
+      <li class="fondu"><span class="etoiles" role="img" aria-label="4 étoiles sur 5">★★★★☆</span><blockquote>« Végétarienne, j’ai enfin eu un menu complet et pas une assiette de garnitures. Pensez à réserver tôt pour la terrasse, elle se remplit vite. »</blockquote><p>Élodie <span>Repas entre amies, juin</span></p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== 10. Réservation ========== -->
+<section class="section resa" id="reservation">
+  <div class="conteneur">
+    <div>
+      <h2>Réserver une table</h2>
+      <p class="chapo">Nous gardons votre table quinze minutes. Pour un groupe de plus de dix personnes ou une privatisation, appelez-nous au <a href="tel:+33465712048">04 65 71 20 48</a>.</p>
+    </div>
+    <div class="carte-form">
+      <form id="form-resa" novalidate>
+        <div class="champ"><label for="nom">Nom</label><input id="nom" name="nom" autocomplete="name" required aria-describedby="e-nom"><span class="erreur" id="e-nom"></span></div>
+        <div class="champ"><label for="tel">Téléphone</label><input id="tel" name="tel" type="tel" autocomplete="tel" required aria-describedby="e-tel"><span class="erreur" id="e-tel"></span></div>
+        <div class="champ"><label for="date">Date</label><input id="date" name="date" type="date" required aria-describedby="e-date"><span class="erreur" id="e-date"></span></div>
+        <div class="champ"><label for="heure">Heure</label><select id="heure" name="heure" required></select></div>
+        <div class="champ plein"><label for="convives">Nombre de convives</label><select id="convives" name="convives"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option><option value="7">7 personnes</option><option value="8">8 personnes</option><option value="9">9 personnes</option><option value="10">10 personnes</option></select></div>
+        <div class="champ plein"><label for="message">Message (facultatif)</label><textarea id="message" name="message" aria-describedby="aide-message"></textarea><span class="aide" id="aide-message">Allergies, terrasse, chaise haute, occasion particulière…</span></div>
+        <button class="btn btn-dore plein" type="submit">Confirmer la réservation</button>
+      </form>
+      <div class="confirmation" id="confirmation" tabindex="-1" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8.500 8.500L45 25"/></svg>
+        <h3 id="conf-titre"></h3>
+        <p id="conf-texte"></p>
+        <button class="btn btn-olive" type="button" id="nouvelle">Faire une autre réservation</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 11. Contact ========== -->
+<section class="section contact" id="contact">
+  <div class="conteneur">
+    <div>
+      <h2>Contact</h2>
+      <p class="chapo">Métro Bellecour à cinq minutes à pied, parking des Célestins juste à côté.</p>
+    </div>
+    <div>
+      <h3>Nous trouver</h3>
+      <address>14 rue des Oliviers-Blancs<br>69002 Lyon<br><br><a href="tel:+33465712048">04 65 71 20 48</a><br><a href="mailto:bonjour@maison-olive.example">bonjour@maison-olive.example</a></address>
+      <a class="btn btn-olive" href="https://www.google.com/maps/dir/?api=1&amp;destination=Place+Bellecour+69002+Lyon" target="_blank" rel="noopener">Itinéraire</a>
+    </div>
+    <div>
+      <h3>Horaires</h3>
+      <table class="horaires" id="horaires">
+        <tbody>
+          <tr data-j="1"><th scope="row">Lundi</th><td>Fermé</td></tr>
+          <tr data-j="2"><th scope="row">Mardi</th><td>12h–14h, 19h–22h</td></tr>
+          <tr data-j="3"><th scope="row">Mercredi</th><td>12h–14h, 19h–22h</td></tr>
+          <tr data-j="4"><th scope="row">Jeudi</th><td>12h–14h, 19h–22h</td></tr>
+          <tr data-j="5"><th scope="row">Vendredi</th><td>12h–14h, 19h–22h</td></tr>
+          <tr data-j="6"><th scope="row">Samedi</th><td>12h–14h, 19h–22h</td></tr>
+          <tr data-j="0"><th scope="row">Dimanche</th><td>12h–14h30</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ========== 12. Pied de page ========== -->
+<footer class="pied">
+  <div class="conteneur">
+    <div class="haut">
+      <div><a class="logo" href="#accueil">Maison Olive</a><p>Cuisine française moderne, produits du marché et terrasse sous l’olivier.</p></div>
+      <div class="liens">
+        <ul><li><a href="#histoire">Notre histoire</a></li><li><a href="#carte">La Carte</a></li><li><a href="#menus">Menu du jour</a></li><li><a href="#chef">Le Chef</a></li></ul>
+        <ul><li><a href="#galerie">Galerie</a></li><li><a href="#avis">Avis</a></li><li><a href="#reservation">Réserver</a></li><li><a href="#contact">Contact</a></li></ul>
+        <ul><li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tripadvisor.fr/" target="_blank" rel="noopener">Tripadvisor</a></li></ul>
+      </div>
+    </div>
+    <div class="bas"><span>© <span id="annee">2026</span> Maison Olive</span><button class="lien" type="button" id="ouvrir-mentions">Mentions légales</button><span>Site de démonstration réalisé par Senak Web</span></div>
+  </div>
+</footer>
+
+<dialog id="mentions" aria-labelledby="mentions-titre">
+  <h2 id="mentions-titre">Mentions légales</h2>
+  <p>Maison Olive est un établissement fictif, créé pour une démonstration. Son adresse, ses avis et ses coordonnées sont inventés.</p>
+  <p>Éditeur fictif : SARL Maison Olive, capital de 10 000 €, 14 rue des Oliviers-Blancs, 69002 Lyon. Directeur de la publication : Julien Morel.</p>
+  <p>Les données saisies dans le formulaire ne sont ni envoyées ni conservées. Photographies : Unsplash.</p>
+  <form method="dialog"><button class="btn btn-olive">Fermer</button></form>
+</dialog>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ========== Navigation : fond au défilement et menu mobile ========== */
+  const entete = $('#entete'), burger = $('#burger'), menu = $('#menu');
+  const majEntete = () => entete.classList.toggle('pleine', scrollY > 40 || menu.classList.contains('ouvert'));
+  const basculer = (ouvrir) => {
+    menu.classList.toggle('ouvert', ouvrir);
+    document.body.classList.toggle('fige', ouvrir);
+    burger.setAttribute('aria-expanded', ouvrir);
+    burger.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+    majEntete();
+  };
+  burger.addEventListener('click', () => basculer(!menu.classList.contains('ouvert')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) basculer(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('ouvert')) { basculer(false); burger.focus(); }
+  });
+  matchMedia('(min-width: 1061px)').addEventListener('change', () => basculer(false));
+  addEventListener('scroll', majEntete, { passive: true });
+  majEntete();
+
+  /* ========== Apparition au défilement ========== */
+  const obs = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$('.fondu').forEach((el) => obs.observe(el));
+
+  /* ========== Onglets de la carte (souris et flèches du clavier) ========== */
+  const onglets = $$('[role="tab"]');
+  const activer = (onglet) => onglets.forEach((o) => {
+    const actif = o === onglet;
+    o.setAttribute('aria-selected', actif);
+    o.tabIndex = actif ? 0 : -1;
+    $('#' + o.getAttribute('aria-controls')).hidden = !actif;
+  });
+  onglets.forEach((o, i) => {
+    o.addEventListener('click', () => activer(o));
+    o.addEventListener('keydown', (e) => {
+      const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!pas) return;
+      e.preventDefault();
+      const suivant = onglets[(i + pas + onglets.length) % onglets.length];
+      activer(suivant);
+      suivant.focus();
+    });
+  });
+
+  /* ========== Réservation : créneaux selon le jour, contrôle et confirmation ========== */
+  const form = $('#form-resa'), date = $('#date'), heure = $('#heure'), conf = $('#confirmation');
+  const nom = $('#nom'), tel = $('#tel');
+  const iso = (d) => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+  const lireDate = () => date.value ? new Date(date.value + 'T12:00') : null;
+  const MIDI = ['12:00', '12:30', '13:00', '13:30'], SOIR = ['19:00', '19:30', '20:00', '20:30', '21:00', '21:30'];
+
+  // Créneaux ouverts pour un jour donné (fermé le lundi, midi seulement le dimanche)
+  const creneaux = (d) => {
+    const jour = d.getDay();
+    const liste = jour === 1 ? [] : jour === 0 ? [...MIDI, '14:00'] : [...MIDI, ...SOIR];
+    const maintenant = new Date();
+    if (iso(d) !== iso(maintenant)) return liste;
+    const minutes = maintenant.getHours() * 60 + maintenant.getMinutes() + 30;
+    return liste.filter((h) => { const [a, b] = h.split(':'); return a * 60 + +b >= minutes; });
+  };
+  const erreur = (champ, texte) => {
+    $('#e-' + champ.id).textContent = texte;
+    champ.setAttribute('aria-invalid', !!texte);
+    return !texte;
+  };
+  const majCreneaux = () => {
+    const d = lireDate(), liste = d ? creneaux(d) : [], choix = heure.value || '20:00';
+    heure.replaceChildren(...liste.map((h) => new Option(h.replace(':', 'h'), h)));
+    if (!liste.length) heure.add(new Option('Aucun créneau', ''));
+    heure.disabled = !liste.length;
+    if (liste.includes(choix)) heure.value = choix;
+    return erreur(date, !d ? 'Choisissez une date.'
+      : iso(d) < date.min ? 'Cette date est déjà passée.'
+      : d.getDay() === 1 ? 'Le restaurant est fermé le lundi.'
+      : !liste.length ? 'Il n’y a plus de créneau ce jour-là.' : '');
+  };
+  const initDate = () => {
+    const d = new Date();
+    date.min = iso(d);
+    while (!creneaux(d).length) d.setDate(d.getDate() + 1);
+    date.value = iso(d);
+    majCreneaux();
+  };
+  date.addEventListener('change', majCreneaux);
+  initDate();
+
+  const verifNom = () => erreur(nom, nom.value.trim().length < 2 ? 'Indiquez votre nom.' : '');
+  const verifTel = () => erreur(tel, /^(\+33|0)[1-9]\d{8}$/.test(tel.value.replace(/[\s.\-()]/g, '')) ? '' : 'Indiquez un numéro à 10 chiffres, par exemple 06 12 34 56 78.');
+  nom.addEventListener('change', verifNom);
+  tel.addEventListener('change', verifTel);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = [verifNom(), verifTel(), majCreneaux()].every(Boolean);
+    if (!ok) { $('[aria-invalid="true"]', form).focus(); return; }
+    const jour = lireDate().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const n = +$('#convives').value;
+    $('#conf-titre').textContent = `Merci ${nom.value.trim()}, à très bientôt !`;
+    $('#conf-texte').textContent = `Votre table pour ${n} ${n > 1 ? 'personnes' : 'personne'} est réservée le ${jour} à ${heure.value.replace(':', 'h')}. En cas d’imprévu, un simple appel suffit.`;
+    form.hidden = true;
+    conf.hidden = false;
+    conf.focus();
+  });
+  $('#nouvelle').addEventListener('click', () => {
+    form.reset();
+    initDate();
+    conf.hidden = true;
+    form.hidden = false;
+    nom.focus();
+  });
+
+  /* ========== Divers : jour courant, mentions légales, année ========== */
+  $(`#horaires [data-j="${new Date().getDay()}"]`).classList.add('auj');
+  $('#ouvrir-mentions').addEventListener('click', () => $('#mentions').showModal());
+  $('#annee').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
