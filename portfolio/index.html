@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emmanuel Agbotome – Développeur web &amp; data</title>
+<meta name="description" content="Portfolio d'Emmanuel Agbotome, développeur web et data : sites, boutiques en ligne, tableaux de bord Power BI et projets d'IA. Disponible en CDI dès novembre 2027.">
+<meta name="theme-color" content="#DCEBFA">
+<link rel="canonical" href="https://emmanuelsenakpon12.github.io/demos/portfolio/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://emmanuelsenakpon12.github.io/demos/portfolio/">
+<meta property="og:title" content="Emmanuel Agbotome – Développeur web & data">
+<meta property="og:description" content="Sites, boutiques en ligne, tableaux de bord et projets d'IA.">
+<meta property="og:image" content="https://emmanuelsenakpon12.github.io/demos/portfolio/images/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%232563EB'/%3E%3Cpath d='M10 9h12M10 16h9M10 23h12M10 9v14' fill='none' stroke='%23fff' stroke-width='3.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,600&display=swap" rel="stylesheet">
+
+<!-- Données structurées : personne -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Emmanuel Agbotome",
+  "jobTitle": "Développeur web et data",
+  "url": "https://emmanuelsenakpon12.github.io/demos/portfolio/",
+  "image": "https://emmanuelsenakpon12.github.io/demos/portfolio/images/emmanuel-agbotome.png",
+  "knowsLanguage": ["fr", "en", "de"],
+  "sameAs": ["https://github.com/emmanuelsenakpon12", "https://www.linkedin.com/in/emmanuel-agbotome-54a569224"]
+}
+</script>
+
+<style>
+/* ========== Variables et base ========== */
+:root {
+  --noir: #0A0A0C;
+  --gris: #5A5A63;
+  --fond: #EFEFF1;
+  --nuit: #0B1B45;
+  --bleu: #2563EB;
+  --ciel: #A9C6E4;
+  --violet: #5536E8;
+  --corail: #E5264F;
+  --soleil: #FFC52E;
+  --titre: "Cabinet Grotesk", "Arial Black", system-ui, sans-serif;
+  --corps: "Switzer", system-ui, sans-serif;
+  --ombre: 0 14px 34px -16px rgba(11, 27, 69, .35);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--noir); font: 400 1.0625rem/1.6 var(--corps); overflow-x: clip; }
+img, svg { display: block; }
+img { height: auto; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--titre); text-transform: uppercase; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.conteneur { width: min(1140px, 100% - 40px); margin-inline: auto; }
+.section { padding-block: clamp(80px, 11vw, 150px); }
+.grise { background: var(--fond); }
+#competences { overflow-x: clip; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; }
+.evitement { position: fixed; left: 20px; top: -80px; z-index: 99; padding: 12px 20px; border-radius: 0 0 12px 12px; background: var(--noir); color: #fff; }
+.evitement:focus { top: 0; }
+.i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Titres de section : un mot sur une étiquette penchée */
+h2 { font-weight: 900; font-size: clamp(2.375rem, 1.1rem + 5.2vw, 5.75rem); line-height: 1; letter-spacing: -.035em; }
+h2 mark { display: inline-block; padding: .06em .14em .1em; border-radius: .13em; background: var(--ciel); color: inherit; transform: rotate(-2.200deg); box-shadow: var(--ombre); }
+h2 .m-bleu { background: linear-gradient(170deg, #5B8DF6, var(--bleu)); color: #fff; }
+h2 .m-violet { background: linear-gradient(170deg, #7A5FF5, var(--violet)); color: #fff; }
+h2 .m-corail { background: linear-gradient(170deg, #FF5D7E, var(--corail)); color: #fff; }
+
+/* ========== Boutons ========== */
+.btn { display: inline-flex; align-items: center; gap: 14px; min-height: 52px; padding: 7px 8px 7px 26px; border: 0; border-radius: 999px; background: #fff; color: var(--noir); font: 600 1rem/1.2 var(--corps); text-decoration: none; box-shadow: var(--ombre); transition: transform .25s, box-shadow .25s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: scale(.98); }
+.btn span { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--noir); color: #fff; }
+.btn .i { width: 17px; height: 17px; }
+.btn-bleu { background: linear-gradient(180deg, #3F79F2, var(--bleu)); color: #fff; }
+.btn-bleu span { background: #fff; color: var(--bleu); }
+
+/* ========== Barre flottante ========== */
+.nav { position: fixed; top: 14px; left: 50%; z-index: 50; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; padding: 7px 8px 7px 22px; border-radius: 999px; background: rgba(255, 255, 255, .94); box-shadow: 0 12px 34px -12px rgba(11, 27, 69, .4), inset 0 0 0 1px rgba(11, 27, 69, .06); white-space: nowrap; }
+.nav .nom { font: 900 1.0625rem/1 var(--titre); letter-spacing: -.02em; text-decoration: none; padding-block: 14px; }
+.nav ul { display: flex; gap: 2px; }
+.nav li a { display: block; padding: 10px 13px; border-radius: 999px; font-size: .9375rem; font-weight: 600; text-decoration: none; transition: background .25s; }
+.nav li a:hover { background: var(--fond); }
+.nav li a[aria-current] { background: var(--ciel); }
+.nav .cv { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: var(--noir); color: #fff; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.nav .cv .i { width: 16px; height: 16px; }
+.burger { display: none; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--fond); }
+.burger i { display: block; width: 18px; height: 2px; margin: 4px auto; background: currentColor; transition: transform .25s, opacity .25s; }
+.burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* ========== Accueil ========== */
+.hero { position: relative; padding: 132px 0 72px; background: radial-gradient(60% 55% at 0% 100%, #8DBAF0, transparent 70%), radial-gradient(45% 50% at 100% 42%, #B3CDEB, transparent 72%), radial-gradient(40% 45% at 8% 8%, #C3DBF5, transparent 70%), #F4F9FF; overflow: hidden; }
+.hero h1 { font-weight: 900; font-size: min(12.200vw, 172px); line-height: .88; letter-spacing: -.035em; text-align: center; }
+.hero h1 span { display: block; }
+.hero h1 .coupe { display: flex; justify-content: center; gap: min(23vw, 322px); }
+.hero-bas { display: grid; grid-template-columns: 1fr 340px 1fr; gap: 30px; align-items: start; }
+.presentation { padding-top: 34px; }
+.presentation .phrase { font: 700 1.5625rem/1.2 var(--titre); letter-spacing: -.015em; }
+.presentation p + p { margin-top: 14px; font-size: 1rem; line-height: 1.65; color: #45454E; }
+.portrait { position: relative; z-index: 1; width: min(100%, 340px); margin: calc(min(12.200vw, 172px) * -.95) auto 0; }
+.portrait .buste { position: relative; height: 0; padding-bottom: 116%; border-radius: 0 0 999px 999px; overflow: hidden; }
+.portrait .buste::before { content: ""; position: absolute; inset: auto 0 0; padding-bottom: 100%; border-radius: 50%; background: linear-gradient(180deg, #C2D9F1, #86AEDB); }
+.portrait img { position: absolute; bottom: -7%; left: 50%; width: 113%; max-width: none; transform: translateX(-50%); }
+.portrait .deco { position: absolute; z-index: 2; filter: drop-shadow(0 10px 12px rgba(11, 27, 69, .28)); }
+.deco-barres { width: 84px; top: 6%; right: -14px; transform: rotate(8deg); }
+.deco-code { width: 76px; bottom: 14%; left: -30px; transform: rotate(-9deg); }
+.etiquettes { display: grid; justify-items: start; gap: 12px; padding: 26px 0 0 8px; }
+.etiquettes li { display: flex; align-items: center; gap: 14px; padding: 13px 20px; border-radius: 18px; color: #fff; box-shadow: var(--ombre); }
+.etiquettes b { display: block; font: 800 1.1875rem/1.2 var(--titre); }
+.etiquettes small { display: block; font-size: .9063rem; }
+.etiquettes .picto { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: #fff; color: var(--bleu); }
+.etiquettes .e1 { background: linear-gradient(170deg, #4E84F5, var(--bleu)); transform: rotate(-3deg); }
+.etiquettes .e2 { margin-left: 46px; padding-block: 10px; border-radius: 14px; background: var(--soleil); color: var(--noir); font-weight: 600; transform: rotate(2.500deg); }
+.etiquettes .e3 { margin-left: 14px; background: linear-gradient(170deg, #7A5FF5, var(--violet)); transform: rotate(-2deg); }
+.etiquettes .e3 b { font-size: 1.625rem; line-height: 1; }
+.hero .boutons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 44px; }
+
+/* ========== Bandeau défilant ========== */
+.bandeau { background: var(--nuit); color: #fff; overflow: hidden; }
+.bandeau div { display: flex; width: max-content; animation: defile 38s linear infinite; }
+.bandeau:hover div { animation-play-state: paused; }
+.bandeau ul { display: flex; flex: none; }
+.bandeau li { display: flex; align-items: center; padding-block: 20px; font: 800 1.375rem/1.3 var(--titre); text-transform: uppercase; white-space: nowrap; }
+.bandeau li::after { content: "✦"; margin-inline: 30px; color: var(--ciel); font-size: 1.125rem; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* ========== Compétences : liste et cartes empilées ========== */
+.savoir { position: relative; min-height: 560px; margin-top: 60px; padding-right: 47%; }
+.savoir::before, .savoir::after { content: ""; position: absolute; top: 0; right: 0; width: 42%; height: 520px; border: 1px solid var(--noir); border-radius: 28px; }
+.savoir::before { background: var(--ciel); transform: rotate(4deg) translate(12px, 12px); }
+.savoir::after { background: var(--corail); transform: rotate(2deg) translate(6px, 6px); }
+.savoir h3 { font-size: 1rem; }
+.savoir h3 button { display: flex; align-items: center; gap: 16px; min-height: 44px; padding: 9px 18px 10px 12px; border: 0; border-radius: 16px; background: none; color: #696972; font: 800 clamp(1.375rem, .95rem + 1.7vw, 2.375rem)/1.05 var(--titre); letter-spacing: -.025em; text-align: left; text-transform: uppercase; transition: background .25s, color .25s, transform .25s; }
+.savoir h3 button:hover { color: var(--noir); }
+.savoir h3 button i { min-width: 22px; font: 600 .8125rem/1 var(--corps); letter-spacing: 0; }
+.savoir h3 button[aria-expanded="true"] { background: var(--violet); color: #fff; transform: rotate(-1.200deg); }
+.savoir .fiche { display: none; position: absolute; z-index: 1; top: 0; right: 0; width: 42%; height: 520px; padding: 38px 36px; border: 1px solid var(--noir); border-radius: 28px; background: var(--violet); color: #fff; flex-direction: column; }
+.savoir .ouvert .fiche { display: flex; }
+.savoir .fiche::before { content: attr(data-n); font: 900 4.250rem/1 var(--titre); color: transparent; -webkit-text-stroke: 1.5px #fff; }
+.savoir .fiche p { margin-top: 20px; font: 700 clamp(1.25rem, .9rem + 1vw, 1.625rem)/1.28 var(--titre); letter-spacing: -.01em; }
+.outils { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 24px; }
+.outils li { padding: 6px 15px; border: 1px solid currentColor; border-radius: 999px; font-size: .9375rem; line-height: 1.4; }
+
+/* ========== Qualités ========== */
+.qualites { display: grid; grid-template-columns: 1.25fr repeat(3, 1fr); grid-auto-rows: 1fr; gap: 14px; margin-top: 60px; }
+.resume { grid-row: span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 420px; padding: 36px; border-radius: 28px; background: radial-gradient(80% 60% at 100% 100%, #F1F7FE, transparent), linear-gradient(200deg, #BCD5EE, #A3C3E5); }
+.resume p { font: 700 clamp(1.25rem, .95rem + 1vw, 1.5625rem)/1.32 var(--titre); }
+.resume div { font-weight: 600; }
+.resume small { display: block; font-weight: 400; font-size: 1rem; }
+.qualite { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 22px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px #E2E5EC, 0 14px 30px -24px rgba(11, 27, 69, .6); }
+.qualite svg { width: 76px; height: 76px; }
+.qualite h3 { font-weight: 800; font-size: 1.1875rem; line-height: 1.1; letter-spacing: -.01em; }
+
+/* ========== Expériences ========== */
+.postes { display: grid; gap: 14px; margin-top: 60px; }
+.poste { border-radius: 26px; background: #fff; box-shadow: var(--ombre); }
+.poste summary { display: grid; grid-template-columns: 150px 1fr auto 44px; align-items: center; gap: 28px; padding: 30px 28px; border-radius: 26px; cursor: pointer; list-style: none; }
+.poste summary::-webkit-details-marker { display: none; }
+.poste .date, .poste .lieu { font-weight: 600; }
+.poste .lieu { text-align: right; line-height: 1.35; }
+.poste h3 { font-weight: 800; font-size: clamp(1.625rem, 1.1rem + 2vw, 2.75rem); line-height: 1; letter-spacing: -.035em; }
+.poste .plus { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--noir); color: #fff; transition: transform .3s; }
+.poste[open] .plus { transform: rotate(45deg); }
+.poste .detail { padding: 0 28px 32px 206px; }
+.poste .detail li { position: relative; padding: 5px 0 5px 24px; }
+.poste .detail li::before { content: ""; position: absolute; left: 2px; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--bleu); }
+.poste .outils { padding-top: 18px; }
+.poste .outils li { padding: 6px 15px; }
+.poste .outils li::before { content: none; }
+.poste.actuel { background: linear-gradient(190deg, #C0D7EF, #A5C4E6); }
+.pastille { display: inline-block; padding: 5px 14px; border-radius: 999px; background: var(--noir); color: #fff; font-size: .875rem; font-weight: 600; }
+.poste .lieu .pastille { margin-top: 6px; }
+
+/* ========== Projets ========== */
+.intro { max-width: 58ch; margin-top: 26px; color: var(--gris); font-size: 1.125rem; }
+.projets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.projet { position: relative; display: flex; flex-direction: column; height: 500px; padding: 22px 22px 0; border-radius: 28px; background: var(--fond); color: var(--noir); text-decoration: none; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(11, 27, 69, .1); transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.projet:hover { transform: translateY(-6px); }
+.projet .haut { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.projet .haut > * { display: grid; place-items: center; width: 38px; height: 38px; border: 1.5px solid currentColor; border-radius: 50%; font-size: .875rem; font-weight: 600; }
+.projet h3 { font-weight: 900; font-size: 2rem; line-height: .98; letter-spacing: -.035em; }
+.projet p { margin-top: 10px; font-size: 1rem; line-height: 1.5; }
+.projet .vue { flex: 1; position: relative; min-height: 0; margin: 24px -22px 0; }
+.projet .vue img { position: absolute; top: 14px; left: 26px; width: 118%; max-width: none; border-radius: 16px; transform: rotate(-3deg); transform-origin: 0 0; box-shadow: 0 0 0 5px var(--noir), 0 20px 40px -12px rgba(0, 0, 0, .5); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.projet .vue .tel { left: 50%; width: 56%; margin-left: -28%; border-radius: 24px; transform: rotate(4deg); }
+.projet:hover .vue img { transform: rotate(0); }
+.projet .vue svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.p-olive { background: #3E4A2E; color: #fff; }
+.p-marine { background: linear-gradient(180deg, #17406A, #0C2B49); color: #fff; }
+.p-sable { background: #F1DFCB; }
+.p-nuit { background: linear-gradient(180deg, #2A2A33, #0D0D11); color: #fff; }
+.p-ciel { background: var(--ciel); }
+.p-violet { background: linear-gradient(180deg, #6A4DF0, #4527D0); color: #fff; }
+
+/* ========== Flux de données chez Figeac Aero ========== */
+.poste h4 { margin: 26px 0 12px; font: 800 1.1875rem/1.2 var(--titre); }
+.poste .flux { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+.poste .flux li { display: flex; flex-direction: column; gap: 5px; padding: 14px; border-radius: 16px; background: #fff; }
+.poste .flux li::before { content: none; }
+.poste .flux li + li::after { content: ""; position: absolute; top: calc(50% - 5px); left: -20px; width: 10px; height: 10px; border: solid var(--noir); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.flux small { color: var(--gris); font-size: .875rem; line-height: 1.3; }
+.flux b { font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.memoire { margin-top: 22px; padding-left: 16px; border-left: 3px solid var(--bleu); }
+.memoire b { display: block; font-weight: 600; }
+
+/* ========== Étude de cas et graphique ========== */
+.etude { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 56px); margin-top: 60px; padding: clamp(22px, 3.500vw, 44px); border-radius: 28px; background: linear-gradient(190deg, #C0D7EF, #A5C4E6); }
+.recit h3 { font-weight: 900; font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem); line-height: 1; letter-spacing: -.03em; }
+.recit p { margin-top: 18px; }
+.recit dl { display: flex; flex-wrap: wrap; gap: 18px 32px; margin: 26px 0 0; }
+.recit dl div { display: flex; flex-direction: column-reverse; }
+.recit dt { font-size: .9375rem; }
+.recit dd { margin: 0; font: 900 2.125rem/1.1 var(--titre); letter-spacing: -.02em; }
+.recit .outils { padding-top: 24px; }
+.recit .btn { margin-top: 28px; }
+.graphe { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: clamp(20px, 2.500vw, 32px); border-radius: 22px; background: #fff; }
+.graphe table { width: 100%; border-collapse: collapse; }
+.graphe caption { padding-bottom: 16px; text-align: left; font: 800 1.375rem/1.15 var(--titre); }
+.graphe caption small { display: block; margin-top: 6px; color: var(--gris); font: 400 .9375rem/1.4 var(--corps); }
+.graphe tr { position: relative; }
+.graphe tr:hover .barre i, .graphe tr:focus .barre i { background: #1B3FB5; }
+.graphe th { width: 1%; padding: 13px 14px 13px 0; font-weight: 500; text-align: left; white-space: nowrap; }
+.graphe td { padding: 13px 0; }
+.graphe td:last-child { position: relative; width: 1%; padding-left: 14px; font-weight: 600; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.barre { display: block; border-left: 1px solid #858590; }
+.barre i { display: block; height: 20px; border-radius: 0 4px 4px 0; background: var(--bleu); transition: background .2s; }
+.bulle { position: absolute; z-index: 2; right: 0; bottom: calc(100% - 8px); padding: 7px 13px; border-radius: 10px; background: var(--noir); color: #fff; font-size: .9063rem; font-weight: 500; opacity: 0; visibility: hidden; transition: opacity .2s; }
+tr:hover .bulle, tr:focus .bulle { opacity: 1; visibility: visible; }
+.graphe p { color: var(--gris); font-size: .9063rem; }
+
+.famille { margin-top: 64px; font-weight: 800; font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.375rem); line-height: 1; letter-spacing: -.03em; }
+.famille + .projets { margin-top: 24px; }
+.famille + .etude { margin-top: 24px; }
+.etude + .projets { margin-top: 16px; }
+
+/* ========== Formations ========== */
+.frise { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 68px; }
+.frise li { position: relative; padding: 38px 32px 0 0; border-top: 2px solid var(--noir); }
+.frise li::before { content: ""; position: absolute; top: -11px; left: 0; width: 20px; height: 20px; border: 2px solid var(--noir); border-radius: 50%; background: var(--fond); }
+.frise .encours::before { background: var(--bleu); }
+.frise b { display: block; font: 900 2.250rem/1.1 var(--titre); letter-spacing: -.03em; }
+.frise h3 { margin-top: 16px; font-weight: 800; font-size: 1.375rem; line-height: 1.12; letter-spacing: -.015em; }
+.frise p { margin-top: 10px; color: #4B4B54; }
+.frise .pastille { margin-top: 14px; }
+
+/* ========== Certifications ========== */
+.certifs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 60px; }
+.certifs li { grid-column: span 2; }
+.certifs li:nth-child(-n+2) { grid-column: span 3; }
+.certif { display: flex; flex-direction: column; height: 100%; min-height: 230px; padding: 26px; border-radius: 26px; background: var(--fond); text-decoration: none; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.certif:hover { transform: translateY(-5px); }
+.certif svg.sceau { width: 58px; height: 58px; margin-bottom: 26px; }
+.certif h3 { font-weight: 800; font-size: 1.5rem; line-height: 1.08; letter-spacing: -.02em; overflow-wrap: break-word; }
+.certif p { margin-top: 8px; color: #4B4B54; }
+.certif .voir { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 24px; font-weight: 600; }
+.certif .voir .i { width: 38px; height: 38px; padding: 9px; border-radius: 50%; background: var(--noir); color: #fff; }
+.certifs li:nth-child(1) .certif { background: linear-gradient(190deg, #C0D7EF, #A5C4E6); }
+.certifs li:nth-child(1) p { color: #2B3950; }
+.certifs li:nth-child(2) .certif { background: var(--soleil); }
+.certifs li:nth-child(2) p { color: #4A3A08; }
+.certifs li:nth-child(-n+2) h3 { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.125rem); }
+
+/* ========== Contact ========== */
+.contact { background: radial-gradient(60% 80% at 100% 0%, #1C3F96, transparent 70%), var(--nuit); color: #fff; }
+.contact :focus-visible { outline-color: #fff; }
+.contact .conteneur { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 7vw, 100px); align-items: start; }
+.contact h2 mark { color: var(--noir); }
+.contact .texte > p { max-width: 42ch; margin-top: 30px; font-size: 1.1875rem; color: #DCE5F6; }
+.liens { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.liens a { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 22px; border: 1.5px solid rgba(255, 255, 255, .5); border-radius: 999px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+.liens a:hover { background: #fff; color: var(--noir); }
+.contact form { display: grid; gap: 18px; padding: clamp(22px, 3.500vw, 38px); border-radius: 28px; background: #fff; color: var(--noir); }
+.contact form :focus-visible { outline-color: var(--bleu); }
+.contact label { display: grid; gap: 7px; font-weight: 600; }
+.contact input, .contact textarea { width: 100%; min-width: 0; min-height: 52px; padding: 12px 18px; border: 1.5px solid #858590; border-radius: 16px; background: #fff; color: var(--noir); font: 400 1.0625rem/1.45 var(--corps); }
+.contact textarea { min-height: 150px; resize: vertical; }
+.contact form .btn { justify-self: start; }
+.contact form small { font-size: .9375rem; color: var(--gris); }
+
+/* ========== Pied de page ========== */
+.pied { padding-block: 28px; background: #071230; color: #C6D1E8; font-size: 1rem; }
+.pied .conteneur { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; }
+.pied :focus-visible { outline-color: #fff; }
+.haut-page { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--noir); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), var(--ombre); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.haut-page.visible { opacity: 1; visibility: visible; }
+
+/* ========== Entrée en scène de l'accueil ========== */
+@media (prefers-reduced-motion: no-preference) {
+  .etiquettes li, .portrait .deco { animation: pose .6s cubic-bezier(.2, 1.200, .3, 1) backwards; }
+  .etiquettes .e1 { animation-delay: .25s; } .etiquettes .e2 { animation-delay: .37s; } .etiquettes .e3 { animation-delay: .49s; }
+  .portrait .deco { animation-delay: .55s; }
+  @keyframes pose { from { opacity: 0; transform: translateY(26px) scale(.9); } }
+}
+
+/* ========== Adaptation aux écrans ========== */
+@media (max-width: 1160px) {
+  .nav { left: 20px; right: 20px; transform: none; }
+  .nav .nom { margin-right: auto; }
+  .burger { display: block; }
+  .nav ul { position: absolute; top: calc(100% + 10px); left: 0; right: 0; display: none; padding: 12px; border-radius: 26px; background: #fff; box-shadow: 0 24px 50px -16px rgba(11, 27, 69, .5); }
+  .nav ul.ouvert { display: block; }
+  .nav li a { padding: 14px 18px; font-size: 1.125rem; }
+}
+@media (max-width: 1080px) {
+  .hero-bas { grid-template-columns: 1fr 300px 1fr; gap: 22px; }
+  .presentation .phrase { font-size: 1.3125rem; }
+  .qualites { grid-template-columns: repeat(3, 1fr); }
+  .resume { grid-row: auto; grid-column: 1 / -1; min-height: 0; }
+  .projets { grid-template-columns: 1fr 1fr; }
+  .etude + .projets .projet:nth-child(3) { grid-column: 1 / -1; }
+  .poste .flux { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .poste .flux li { flex-direction: row; justify-content: space-between; align-items: center; gap: 14px; }
+  .flux b { text-align: right; }
+  .poste .flux li + li::after { top: -18px; left: calc(50% - 5px); transform: rotate(135deg); }
+}
+@media (max-width: 860px) {
+  .hero { padding: 122px 0 56px; }
+  .hero h1 { font-size: min(15.600vw, 118px); }
+  .hero h1 .coupe { gap: 0; }
+  .hero-bas { grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; }
+  .portrait { order: 1; width: 230px; margin-top: 18px; }
+  .etiquettes { order: 2; justify-items: center; gap: 8px; margin-top: -26px; padding: 0; position: relative; z-index: 2; }
+  .etiquettes .e2, .etiquettes .e3 { margin-left: 0; }
+  .presentation { order: 3; max-width: 480px; padding-top: 30px; text-align: center; }
+  .hero .boutons { margin-top: 30px; }
+  .savoir { min-height: 0; margin-top: 40px; padding-right: 0; }
+  .savoir::before, .savoir::after { content: none; }
+  .savoir .fiche { position: static; width: auto; height: auto; margin: 10px 6px 20px 0; padding: 24px 22px; border-radius: 22px; background: #fff; color: var(--noir); box-shadow: 6px 6px 0 var(--violet); }
+  .savoir .fiche::before { content: none; }
+  .savoir .fiche p { margin: 0; font: 400 1.0625rem/1.6 var(--corps); letter-spacing: 0; }
+  .outils { padding-top: 18px; }
+  .qualites, .postes, .certifs { margin-top: 40px; }
+  .etude { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+  .certifs { grid-template-columns: minmax(0, 1fr); }
+  .certifs li, .certifs li:nth-child(-n+2) { grid-column: auto; }
+  .certif { min-height: 0; padding: 24px 22px; }
+  .poste summary { grid-template-columns: 1fr 44px; gap: 8px 16px; padding: 24px 22px; }
+  .poste .date, .poste h3, .poste .lieu { grid-column: 1; }
+  .poste .lieu { text-align: left; }
+  .poste .plus { grid-column: 2; grid-row: 1 / span 3; }
+  .poste .detail { padding: 0 22px 26px; }
+  .frise { grid-template-columns: 1fr; margin-top: 48px; }
+  .frise li { padding: 0 0 44px 40px; border-top: 0; border-left: 2px solid var(--noir); margin-left: 10px; }
+  .frise li:last-child { padding-bottom: 0; }
+  .frise li::before { top: 8px; left: -11px; }
+  .contact .conteneur { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .nav { left: 14px; right: 14px; gap: 8px; padding-left: 20px; }
+  .hero .boutons .btn { padding-left: 20px; gap: 10px; }
+  .bandeau li { padding-block: 16px; font-size: 1.125rem; }
+  .bandeau li::after { margin-inline: 20px; }
+  .qualites { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 10px; }
+  .resume { padding: 26px 24px; }
+  .qualite { padding: 18px 16px; }
+  .qualite svg { width: 64px; height: 64px; }
+  .qualite h3 { font-size: 1.0313rem; }
+  .projets { grid-template-columns: minmax(0, 1fr); }
+  .etude + .projets .projet:nth-child(3) { grid-column: auto; }
+  .projet { height: 450px; }
+}
+@media (max-width: 360px) {
+  .nav { gap: 6px; padding-left: 16px; }
+  .nav .cv { padding-inline: 13px; }
+  .qualite { padding: 16px 12px; }
+  .qualite h3 { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .bandeau div { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<!-- Icônes et dégradés réutilisés dans la page -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5E93FA"/><stop offset="1" stop-color="#1B3FB5"/></linearGradient>
+    <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D6E6F7"/><stop offset="1" stop-color="#8DB0DA"/></linearGradient>
+    <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFDD74"/><stop offset="1" stop-color="#F5AE13"/></linearGradient>
+  </defs>
+  <symbol id="i-bas" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7"/></symbol>
+  <symbol id="i-haut" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+  <symbol id="i-droite" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-tele" viewBox="0 0 24 24"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-valise" viewBox="0 0 24 24"><path d="M3 8h18v11H3zM8.500 8V5h7v3M3 13h18"/></symbol>
+</svg>
+
+<!-- ========== Barre flottante ========== -->
+<nav class="nav" aria-label="Navigation principale">
+  <a class="nom" href="#accueil">E. AGBOTOME</a>
+  <ul id="menu">
+    <li><a href="#accueil">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#qualites">Qualités</a></li>
+    <li><a href="#experiences">Expériences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formations">Formations</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="cv" href="CV-Emmanuel-Agbotome.pdf" download>Mon CV<svg class="i" aria-hidden="true"><use href="#i-tele"/></svg></a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
+</nav>
+
+<main id="contenu">
+<!-- ========== Accueil ========== -->
+<section class="hero" id="accueil">
+  <div class="conteneur">
+    <h1 aria-label="Emmanuel Agbotome"><span>Emmanuel</span><span class="coupe"><span>Agbo</span><span>tome</span></span></h1>
+    <div class="hero-bas">
+      <div class="presentation">
+        <p class="phrase">Je crée des sites et des boutiques en ligne, puis je fais parler leurs données.</p>
+        <p>Développeur BI en alternance chez Figeac Aero et étudiant en Master TRIED à l’IPST-CNAM. J’aime passer d’une page web à un tableau de bord dans la même journée.</p>
+      </div>
+      <div class="portrait">
+        <div class="buste"><img src="images/emmanuel-agbotome.png" width="349" height="370" alt="Portrait d'Emmanuel Agbotome, souriant, lunettes et veste bleu nuit" fetchpriority="high"></div>
+        <svg class="deco deco-barres" viewBox="0 0 90 84" aria-hidden="true"><rect x="6" y="48" width="17" height="32" rx="6" fill="url(#gc)"/><rect x="27" y="36" width="17" height="44" rx="6" fill="url(#gb)"/><rect x="48" y="26" width="17" height="54" rx="6" fill="url(#gb)"/><rect x="69" y="12" width="17" height="68" rx="6" fill="url(#gs)"/></svg>
+        <svg class="deco deco-code" viewBox="0 0 80 66" aria-hidden="true"><rect x="2" y="2" width="76" height="62" rx="15" fill="url(#gb)"/><path d="M30 21L17 33l13 12M50 21l13 12-13 12M44 17l-8 32" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <ul class="etiquettes">
+        <li class="e1"><span class="picto"><svg class="i" aria-hidden="true"><use href="#i-valise"/></svg></span><span><b>Développeur BI</b><small>Figeac Aero, en alternance</small></span></li>
+        <li class="e2">En CDI dès novembre 2027</li>
+        <li class="e3"><span><b>895</b><small>au TOEIC, anglais courant</small></span></li>
+      </ul>
+    </div>
+    <div class="boutons">
+      <a class="btn btn-bleu" href="#projets">Voir mes projets<span><svg class="i" aria-hidden="true"><use href="#i-bas"/></svg></span></a>
+      <a class="btn" href="#contact">Me contacter<span><svg class="i" aria-hidden="true"><use href="#i-droite"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Bandeau défilant ========== -->
+<div class="bandeau" aria-hidden="true"><div><ul><li>Développement web</li><li>Tableaux de bord</li><li>E-commerce</li><li>Power BI</li><li>React &amp; Node.js</li><li>Python</li><li>SQL Server</li><li>Talend</li><li>Shopify</li><li>WordPress</li><li>Intelligence artificielle</li></ul><ul><li>Développement web</li><li>Tableaux de bord</li><li>E-commerce</li><li>Power BI</li><li>React &amp; Node.js</li><li>Python</li><li>SQL Server</li><li>Talend</li><li>Shopify</li><li>WordPress</li><li>Intelligence artificielle</li></ul></div></div>
+
+<!-- ========== Compétences ========== -->
+<section class="section grise" id="competences">
+  <div class="conteneur">
+    <h2>Ce que je sais <mark>faire</mark></h2>
+    <ol class="savoir" id="savoir">
+      <li class="ouvert"><h3><button type="button" aria-expanded="true" aria-controls="c1"><i>01</i>Créer des sites et des applications</button></h3>
+        <div class="fiche" id="c1" data-n="01"><p>De la page vitrine à l’application complète. Chez SOS Secret’R, j’ai développé une application avec React, Node.js et MongoDB, API comprise.</p><ul class="outils"><li>JavaScript</li><li>React</li><li>Node.js</li><li>Express</li><li>PHP</li><li>HTML &amp; CSS</li></ul></div></li>
+      <li><h3><button type="button" aria-expanded="false" aria-controls="c2"><i>02</i>Monter des boutiques en ligne</button></h3>
+        <div class="fiche" id="c2" data-n="02"><p>Des boutiques Shopify et WordPress, et un parcours d’achat clair. La démo Lumière Naturelle va du filtre produit jusqu’à la commande.</p><ul class="outils"><li>Shopify</li><li>WordPress</li><li>E-commerce</li><li>Panier</li><li>SEO</li></ul></div></li>
+      <li><h3><button type="button" aria-expanded="false" aria-controls="c3"><i>03</i>Rendre les chiffres lisibles</button></h3>
+        <div class="fiche" id="c3" data-n="03"><p>Des tableaux de bord que les équipes utilisent pour décider. C’est mon quotidien chez Figeac Aero, avec Power BI et SQL.</p><ul class="outils"><li>Power BI</li><li>Talend</li><li>SQL Server</li><li>Google Data Studio</li><li>Excel</li><li>VBA</li></ul></div></li>
+      <li><h3><button type="button" aria-expanded="false" aria-controls="c4"><i>04</i>Trouver la bonne donnée</button></h3>
+        <div class="fiche" id="c4" data-n="04"><p>API, web scraping ou données publiques : au Forum Toulouse Technologie, j’ai croisé France Travail, data.gouv et Infogreffe.</p><ul class="outils"><li>Python</li><li>pandas</li><li>BeautifulSoup</li><li>Selenium</li><li>API REST</li></ul></div></li>
+      <li><h3><button type="button" aria-expanded="false" aria-controls="c5"><i>05</i>Ranger les données</button></h3>
+        <div class="fiche" id="c5" data-n="05"><p>Des bases bien conçues, relationnelles ou non, pour que les données restent propres et faciles à interroger.</p><ul class="outils"><li>SQL Server</li><li>MySQL</li><li>MongoDB</li><li>Azure Blob Storage</li><li>Modélisation</li></ul></div></li>
+      <li><h3><button type="button" aria-expanded="false" aria-controls="c6"><i>06</i>Mettre l’IA au travail</button></h3>
+        <div class="fiche" id="c6" data-n="06"><p>Un chatbot codé sans framework de langage, un adversaire d’Othello qui explique ses coups : j’aime comprendre ce qu’il y a sous le capot.</p><ul class="outils"><li>Python</li><li>Machine learning</li><li>Langage naturel</li><li>Algorithmes de jeu</li></ul></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== Qualités ========== -->
+<section class="section" id="qualites">
+  <div class="conteneur">
+    <h2>Comment je <mark class="m-bleu">travaille</mark></h2>
+    <div class="qualites">
+      <div class="resume"><p>Je commence par comprendre à quoi l’outil va servir et qui va l’ouvrir. Ensuite seulement, je code, je teste et je documente.</p><div>Emmanuel Agbotome<small>Développeur web &amp; data</small></div></div>
+      <div class="qualite"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="url(#gc)"/><path d="M58 28A22 22 0 0 0 21 30M22 52a22 22 0 0 0 37-2" fill="none" stroke="url(#gb)" stroke-width="8" stroke-linecap="round"/><path d="M61 15v17H45zM19 65V48h16z" fill="#1B3FB5" stroke="#1B3FB5" stroke-width="3" stroke-linejoin="round"/></svg><h3>Adaptabilité</h3></div>
+      <div class="qualite"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M12 14h40a9 9 0 0 1 9 9v17a9 9 0 0 1-9 9H28L14 60V49h-2a9 9 0 0 1-9-9V23a9 9 0 0 1 9-9z" fill="url(#gc)"/><path d="M36 32h32a9 9 0 0 1 9 9v16a9 9 0 0 1-9 9v9L55 66H36a9 9 0 0 1-9-9V41a9 9 0 0 1 9-9z" fill="url(#gb)"/><g fill="#fff"><circle cx="41" cy="49" r="4"/><circle cx="52" cy="49" r="4"/><circle cx="63" cy="49" r="4"/></g></svg><h3>Communication</h3></div>
+      <div class="qualite"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M8 30h16a9 9 0 1 1 16 0h14v15a9 9 0 1 1 0 16v13H8z" fill="url(#gb)"/><path d="M62 8l3.500 9.500L75 21l-9.500 3.500L62 34l-3.500-9.500L49 21l9.500-3.500z" fill="url(#gs)"/></svg><h3>Résolution de problèmes</h3></div>
+      <div class="qualite"><svg viewBox="0 0 80 80" aria-hidden="true"><g fill="url(#gc)"><circle cx="18" cy="30" r="10"/><circle cx="62" cy="30" r="10"/><path d="M2 62c0-12 7-18 16-18s16 6 16 18zM46 62c0-12 7-18 16-18s16 6 16 18z"/></g><circle cx="40" cy="25" r="13" fill="url(#gb)"/><path d="M19 69c0-16 9-25 21-25s21 9 21 25z" fill="url(#gb)"/></svg><h3>Travail d’équipe</h3></div>
+      <div class="qualite"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M50 50l19 19" stroke="#1B3FB5" stroke-width="12" stroke-linecap="round"/><circle cx="34" cy="34" r="26" fill="url(#gb)"/><circle cx="34" cy="34" r="18" fill="url(#gc)"/><path d="M25 35l7 7 12-14" fill="none" stroke="#1B3FB5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Pensée critique</h3></div>
+      <div class="qualite"><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M46 12h14a10 10 0 0 1 10 10v8a14 14 0 0 1-14 14M34 12H20a10 10 0 0 0-10 10v8a14 14 0 0 0 14 14" fill="none" stroke="url(#gc)" stroke-width="7"/><path d="M20 8h40v22a20 20 0 0 1-40 0z" fill="url(#gs)"/><path d="M35 48h10v12H35zM24 60h32v11H24z" fill="url(#gb)"/></svg><h3>Esprit sportif, 12 ans de football</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Expériences ========== -->
+<section class="section grise" id="experiences">
+  <div class="conteneur">
+    <h2>Où j’ai <mark class="m-violet">travaillé</mark></h2>
+    <div class="postes">
+      <details class="poste actuel" open>
+        <summary><span class="date">2026 – 2027</span><h3>Développeur BI</h3><span class="lieu">Figeac Aero<br><span class="pastille">En alternance</span></span><span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="detail"><ul><li>Rapports et tableaux de bord décisionnels pour les équipes métier</li><li>Collecte, nettoyage et modélisation des données de l’entreprise</li><li>Traitements automatisés et indicateurs plus fiables</li></ul><h4>Le trajet des données</h4><ol class="flux"><li><small>Source (ERP)</small><b>IFS, sur base Oracle</b></li><li><small>Intégration (ETL)</small><b>Talend</b></li><li><small>Stockage cloud</small><b>Azure Blob Storage</b></li><li><small>Base de données</small><b>SQL Server</b></li><li><small>Reporting</small><b>Power BI</b></li></ol><p class="memoire"><b>Mon projet de mémoire</b>Automatiser la création des cas de test à partir des spécifications fonctionnelles détaillées, avec Squash TM.</p></div>
+      </details>
+      <details class="poste">
+        <summary><span class="date">Juil. – sept. 2024</span><h3>Développeur web</h3><span class="lieu">SOS Secret’R</span><span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="detail"><ul><li>Application full stack et son API REST, de la base de données à l’interface</li><li>Validation des données et authentification des utilisateurs</li><li>Carte interactive avec l’API Google Maps</li><li>Correction de bugs, optimisation et documentation technique</li></ul><ul class="outils"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li></ul></div>
+      </details>
+      <details class="poste">
+        <summary><span class="date">Avr. – juin 2024</span><h3>Data analyst junior</h3><span class="lieu">Forum Toulouse Technologie</span><span class="plus"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+        <div class="detail"><ul><li>Données collectées par API (France Travail), web scraping et sources publiques</li><li>Nettoyage et analyse avec Python</li><li>Base de données relationnelle conçue et gérée sous MySQL</li><li>Tableaux de bord Power BI avec indicateurs et filtres avancés</li></ul><ul class="outils"><li>Python</li><li>pandas</li><li>Selenium</li><li>MySQL</li><li>Power BI</li></ul></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Projets ========== -->
+<section class="section" id="projets">
+  <div class="conteneur">
+    <h2>Ce que j’ai <mark class="m-corail">construit</mark></h2>
+    <p class="intro">Des sites, des applications et des modèles de données. Maison Olive, AquaPro et Lumière Naturelle sont des démonstrations pour des marques fictives, signées Senak Web : ouvrez-les et cliquez partout.</p>
+    <h3 class="famille">Développement</h3>
+    <div class="projets">
+      <a class="projet p-olive" href="https://emmanuelsenakpon12.github.io/demos/demo-restaurant-maison-olive/"><span class="haut"><span>01</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>Maison Olive</h3><p>Un site de restaurant avec carte à onglets et réservation en ligne</p><span class="vue"><img loading="lazy" src="images/restaurant-maison-olive-ordinateur.jpg" width="1280" height="800" alt=""></span></a>
+      <a class="projet p-marine" href="https://emmanuelsenakpon12.github.io/demos/demo-artisan-aquapro/"><span class="haut"><span>02</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>AquaPro Services</h3><p>Un site de plombier pensé pour recevoir des appels et des devis</p><span class="vue"><img class="tel" loading="lazy" src="images/artisan-aquapro-mobile.jpg" width="560" height="1212" alt=""></span></a>
+      <a class="projet p-sable" href="https://emmanuelsenakpon12.github.io/demos/demo-boutique-lumiere-naturelle/"><span class="haut"><span>03</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>Lumière Naturelle</h3><p>Une boutique en ligne complète, du filtre produit à la commande</p><span class="vue"><img loading="lazy" src="images/boutique-lumiere-naturelle-ordinateur.jpg" width="1280" height="800" alt=""></span></a>
+      <div class="projet p-violet"><span class="haut"><span>04</span></span><h3>Tourisia</h3><p>Une plateforme de réservation touristique : offres, messagerie, espace partenaire et assistant IA. Next.js, PHP et MySQL</p><span class="vue"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="rotate(-4 180 130)"><g transform="translate(30 24)"><rect width="142" height="112" rx="14" fill="#fff"/><path d="M0 14a14 14 0 0 1 14-14h114a14 14 0 0 1 14 14v50H0z" fill="#A9C6E4"/><circle cx="112" cy="18" r="9" fill="#FFC52E"/><path d="M0 64l36-34 26 22 24-28 56 40z" fill="#2563EB"/><path d="M14 80h74M14 96h44" stroke="#C9BFF7" stroke-width="7" stroke-linecap="round"/><rect x="98" y="84" width="32" height="16" rx="8" fill="#5536E8"/></g><g transform="translate(188 24)"><rect width="142" height="112" rx="14" fill="#fff"/><path d="M0 14a14 14 0 0 1 14-14h114a14 14 0 0 1 14 14v50H0z" fill="#FFE3A1"/><circle cx="71" cy="42" r="17" fill="#F5AE13"/><path d="M0 48q18-9 36 0t36 0 36 0 34 0v16H0z" fill="#2563EB"/><path d="M14 80h74M14 96h44" stroke="#C9BFF7" stroke-width="7" stroke-linecap="round"/><rect x="98" y="84" width="32" height="16" rx="8" fill="#5536E8"/></g><g transform="translate(30 150)"><rect width="142" height="112" rx="14" fill="#fff"/><path d="M0 14a14 14 0 0 1 14-14h114a14 14 0 0 1 14 14v50H0z" fill="#CFE8D6"/><path d="M20 64V34h28v30zM56 64V20h32v44zM96 64V40h26v24z" fill="#1E8A5C"/><path d="M14 80h74M14 96h44" stroke="#C9BFF7" stroke-width="7" stroke-linecap="round"/><rect x="98" y="84" width="32" height="16" rx="8" fill="#5536E8"/></g><g transform="translate(188 150)"><rect width="142" height="112" rx="14" fill="#fff"/><path d="M0 14a14 14 0 0 1 14-14h114a14 14 0 0 1 14 14v50H0z" fill="#F7C9D3"/><path d="M18 64l28-38 28 38zM58 64l28-46 34 46z" fill="#E5264F"/><path d="M14 80h74M14 96h44" stroke="#C9BFF7" stroke-width="7" stroke-linecap="round"/><rect x="98" y="84" width="32" height="16" rx="8" fill="#5536E8"/></g></g></svg></span></div>
+      <a class="projet p-ciel" href="https://github.com/emmanuelsenakpon12/ToutPres" target="_blank" rel="noopener"><span class="haut"><span>05</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>ToutPrès</h3><p>Une application mobile de services de proximité au Bénin, en développement</p><span class="vue"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="rotate(-4 180 130)"><rect x="98" y="18" width="164" height="330" rx="28" fill="#0A0A0C"/><rect x="106" y="26" width="148" height="314" rx="21" fill="#EAF2FB"/><path d="M106 96l60-24 40 34 48-22M150 26l12 120M212 26l-14 130M106 142l148-16" stroke="#fff" stroke-width="9" fill="none"/><g fill="#2563EB"><path id="pin" d="M180 62c12 0 20 9 20 19 0 14-20 31-20 31s-20-17-20-31c0-10 8-19 20-19z"/></g><circle cx="180" cy="81" r="7" fill="#fff"/><circle cx="132" cy="66" r="8" fill="#E5264F"/><circle cx="228" cy="118" r="8" fill="#F5AE13"/><rect x="118" y="160" width="124" height="44" rx="12" fill="#fff"/><circle cx="140" cy="182" r="12" fill="url(#gb)"/><path d="M162 176h62M162 189h40" stroke="#A9C6E4" stroke-width="6" stroke-linecap="round"/><rect x="118" y="212" width="124" height="44" rx="12" fill="#fff"/><circle cx="140" cy="234" r="12" fill="url(#gs)"/><path d="M162 228h54M162 241h32" stroke="#A9C6E4" stroke-width="6" stroke-linecap="round"/></g></svg></span></a>
+      <a class="projet p-nuit" href="https://github.com/emmanuelsenakpon12/TP-SNAKE" target="_blank" rel="noopener"><span class="haut"><span>06</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>Snake</h3><p>Le jeu en Python et Pygame, à jouer soi-même ou à regarder jouer tout seul</p><span class="vue"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 0h360M0 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 30h360M30 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 60h360M60 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 90h360M90 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 120h360M120 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 150h360M150 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 180h360M180 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 210h360M210 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 240h360M240 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 270h360M270 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 300h360M300 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 330h360M330 0v270" stroke="#2F3340" stroke-width="1"/><path d="M0 360h360M360 0v270" stroke="#2F3340" stroke-width="1"/><rect x="32" y="152" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="62" y="152" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="92" y="152" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="92" y="122" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="92" y="92" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="122" y="92" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="152" y="92" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="182" y="92" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="182" y="122" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="182" y="152" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="212" y="152" width="26" height="26" rx="8" fill="#3FBF83"/><rect x="242" y="152" width="26" height="26" rx="8" fill="#FFC52E"/><circle cx="279" cy="163" r="3.5" fill="#0D0D11"/><circle cx="315" cy="75" r="11" fill="#E5264F"/></svg></span></a>
+    </div>
+    <h3 class="famille">Data et IA</h3>
+    <article class="etude">
+      <div class="recit">
+        <h3>Reconnaître une activité avec un smartphone</h3>
+        <p>Marcher, monter un escalier, s’asseoir : le modèle devine l’activité à partir des capteurs du téléphone. J’ai comparé trois modèles, puis retenu celui qui se trompe le moins sur des personnes qu’il n’a jamais vues.</p>
+        <dl><div><dt>Exactitude sur le test</dt><dd>96,3 %</dd></div><div><dt>Mesures de test</dt><dd>2 947</dd></div><div><dt>Variables par mesure</dt><dd>561</dd></div></dl>
+        <ul class="outils"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Régression logistique</li><li>SVM</li><li>Forêt aléatoire</li></ul>
+        <a class="btn btn-bleu" href="https://github.com/emmanuelsenakpon12/USAL72-mod-lisation-decisionnelle-et-apprentissage-profond-" target="_blank" rel="noopener">Voir le notebook<span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></a>
+      </div>
+      <div class="graphe">
+        <table>
+          <caption>Assis et debout se confondent le plus<small>Score F1 par activité, sur le jeu de test</small></caption>
+          <tbody><tr tabindex="0"><th scope="row">Allongé</th><td><span class="barre"><i style="width:99.35%"></i></span></td><td>99,3 %<span class="bulle">Précision 99,8 %, rappel 98,9 %</span></td></tr><tr tabindex="0"><th scope="row">Escaliers</th><td><span class="barre"><i style="width:98.18%"></i></span></td><td>98,2 %<span class="bulle">Précision 99,7 %, rappel 96,8 %</span></td></tr><tr tabindex="0"><th scope="row">Marche</th><td><span class="barre"><i style="width:97.05%"></i></span></td><td>97,1 %<span class="bulle">Précision 94,6 %, rappel 99,6 %</span></td></tr><tr tabindex="0"><th scope="row">Debout</th><td><span class="barre"><i style="width:93.18%"></i></span></td><td>93,2 %<span class="bulle">Précision 89,2 %, rappel 97,6 %</span></td></tr><tr tabindex="0"><th scope="row">Assis</th><td><span class="barre"><i style="width:92.42%"></i></span></td><td>92,4 %<span class="bulle">Précision 97,1 %, rappel 88,2 %</span></td></tr></tbody>
+        </table>
+        <p>Données : Human Activity Recognition with Smartphones, Kaggle</p>
+      </div>
+    </article>
+    <div class="projets">
+      <a class="projet " href="https://github.com/emmanuelsenakpon12/chatbot_IA" target="_blank" rel="noopener"><span class="haut"><span>07</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>Chatbot sport</h3><p>Un assistant en langage naturel : TF-IDF et Naive Bayes programmés à la main</p><span class="vue"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="rotate(-3 180 130)"><rect x="126" y="26" width="212" height="66" rx="24" fill="#2563EB"/><path d="M150 50h160M150 69h104" stroke="#BFD4FB" stroke-width="8" stroke-linecap="round"/><rect x="24" y="108" width="236" height="92" rx="24" fill="#fff"/><path d="M50 134h178M50 154h150M50 174h92" stroke="#A9C6E4" stroke-width="8" stroke-linecap="round"/><rect x="196" y="216" width="142" height="60" rx="24" fill="#5536E8"/><g fill="#fff"><circle cx="242" cy="243" r="6"/><circle cx="266" cy="243" r="6"/><circle cx="290" cy="243" r="6"/></g></g></svg></span></a>
+      <a class="projet p-nuit" href="https://github.com/emmanuelsenakpon12/othello_project-" target="_blank" rel="noopener"><span class="haut"><span>08</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>Othello 3D</h3><p>Une IA Minmax et Alpha-Beta qui montre comment elle choisit ses coups</p><span class="vue"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="translate(180 12) scale(1 .62) rotate(45)"><rect x="-6" y="-6" width="262" height="262" rx="10" fill="#0B3D2A"/><rect x="0" y="0" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="42" y="0" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="84" y="0" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="126" y="0" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="168" y="0" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="210" y="0" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="0" y="42" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="42" y="42" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="84" y="42" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="126" y="42" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="168" y="42" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="210" y="42" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="0" y="84" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="42" y="84" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="84" y="84" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="126" y="84" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="168" y="84" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="210" y="84" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="0" y="126" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="42" y="126" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="84" y="126" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="126" y="126" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="168" y="126" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="210" y="126" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="0" y="168" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="42" y="168" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="84" y="168" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="126" y="168" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="168" y="168" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="210" y="168" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="0" y="210" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="42" y="210" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="84" y="210" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="126" y="210" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="168" y="210" width="40" height="40" rx="3" fill="#1E8A5C"/><rect x="210" y="210" width="40" height="40" rx="3" fill="#1E8A5C"/><circle cx="108" cy="66" r="16" fill="#000"/><circle cx="104" cy="62" r="16" fill="#17171C"/><circle cx="66" cy="108" r="16" fill="#B9BFCB"/><circle cx="62" cy="104" r="16" fill="#fff"/><circle cx="108" cy="108" r="16" fill="#B9BFCB"/><circle cx="104" cy="104" r="16" fill="#fff"/><circle cx="150" cy="108" r="16" fill="#000"/><circle cx="146" cy="104" r="16" fill="#17171C"/><circle cx="108" cy="150" r="16" fill="#000"/><circle cx="104" cy="146" r="16" fill="#17171C"/><circle cx="150" cy="150" r="16" fill="#B9BFCB"/><circle cx="146" cy="146" r="16" fill="#fff"/><circle cx="150" cy="66" r="16" fill="#000"/><circle cx="146" cy="62" r="16" fill="#17171C"/><circle cx="150" cy="192" r="16" fill="#000"/><circle cx="146" cy="188" r="16" fill="#17171C"/><circle cx="66" cy="150" r="16" fill="#000"/><circle cx="62" cy="146" r="16" fill="#17171C"/><circle cx="192" cy="108" r="16" fill="#B9BFCB"/><circle cx="188" cy="104" r="16" fill="#fff"/><circle cx="108" cy="192" r="16" fill="#B9BFCB"/><circle cx="104" cy="188" r="16" fill="#fff"/></g></svg></span></a>
+      <a class="projet p-ciel" href="https://github.com/emmanuelsenakpon12/NFP106_Intelligence_Artificielle" target="_blank" rel="noopener"><span class="haut"><span>09</span><span><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></span><h3>Le plus court trajet</h3><p>Hill climbing, recuit simulé et recherche tabou comparés sur des problèmes d’optimisation</p><span class="vue"><svg viewBox="0 0 360 260" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g transform="translate(40 -8) scale(.78)"><path d="M52 150L88 62L150 96L196 34L262 58L312 112L284 186L214 150L176 214L104 220Z" fill="none" stroke="#2563EB" stroke-width="5" stroke-linejoin="round"/><circle cx="52" cy="150" r="11" fill="#E5264F" stroke="#A9C6E4" stroke-width="4"/><circle cx="88" cy="62" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="150" cy="96" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="196" cy="34" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="262" cy="58" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="312" cy="112" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="284" cy="186" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="214" cy="150" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="176" cy="214" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/><circle cx="104" cy="220" r="11" fill="#0A0A0C" stroke="#A9C6E4" stroke-width="4"/></g></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Formations ========== -->
+<section class="section grise" id="formations">
+  <div class="conteneur">
+    <h2>Où j’ai <mark>appris</mark></h2>
+    <ol class="frise">
+      <li><b>2020</b><h3>Baccalauréat scientifique</h3><p>Complexe scolaire Phiromce</p></li>
+      <li><b>2021 – 2024</b><h3>Licence MIASHS</h3><p>Mathématiques et informatique appliquées aux sciences humaines et sociales, Toulouse</p></li>
+      <li class="encours"><b>2025 – 2027</b><h3>Master TRIED</h3><p>Traitement de l’information et exploitation des données, IPST-CNAM, Albi</p><span class="pastille">En cours</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== Certifications ========== -->
+<section class="section" id="certifications">
+  <div class="conteneur">
+    <h2>Ce que j’ai <mark class="m-bleu">validé</mark></h2>
+    <ul class="certifs">
+      <li><a class="certif" href="https://www.linkedin.com/learning/certificates/9e8ce09fed85ae6137d025ef33a174282daae48bdfb0de1205b09d4d7c5fd91d" target="_blank" rel="noopener"><svg class="sceau" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 34l-7 22 11-5 6 8 6-8 11 5-7-22z" fill="url(#gb)"/><circle cx="30" cy="23" r="20" fill="#fff"/><circle cx="30" cy="23" r="15" fill="url(#gb)"/><path d="M23 23l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 lang="fr">Machine learning : les algorithmes d’apprentissage</h3><p>LinkedIn Learning</p><span class="voir">Voir le certificat<svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></a></li>
+      <li><a class="certif" href="https://www.linkedin.com/learning/certificates/a0bf359ceadf323c1eeba7c07343f0d2f7b728b0949d41e0ed710356fb951c22" target="_blank" rel="noopener"><svg class="sceau" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 34l-7 22 11-5 6 8 6-8 11 5-7-22z" fill="url(#gb)"/><circle cx="30" cy="23" r="20" fill="#fff"/><circle cx="30" cy="23" r="15" fill="url(#gb)"/><path d="M23 23l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 lang="en">Learning Data Analytics: 1 Foundations</h3><p>LinkedIn Learning</p><span class="voir">Voir le certificat<svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></a></li>
+      <li><a class="certif" href="https://www.linkedin.com/learning/certificates/65210fda71877563f8197009cacaa0b39bf9c297444ff91ae9e8219268083592" target="_blank" rel="noopener"><svg class="sceau" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 34l-7 22 11-5 6 8 6-8 11 5-7-22z" fill="url(#gb)"/><circle cx="30" cy="23" r="20" fill="#fff"/><circle cx="30" cy="23" r="15" fill="url(#gb)"/><path d="M23 23l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 lang="en">Data Visualization: Storytelling</h3><p>LinkedIn Learning</p><span class="voir">Voir le certificat<svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></a></li>
+      <li><a class="certif" href="https://www.linkedin.com/learning/certificates/d8a09c890fdcea2ff61c21da828e44e836ebcd4a980c10f6c5294cbcda523b71" target="_blank" rel="noopener"><svg class="sceau" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 34l-7 22 11-5 6 8 6-8 11 5-7-22z" fill="url(#gb)"/><circle cx="30" cy="23" r="20" fill="#fff"/><circle cx="30" cy="23" r="15" fill="url(#gb)"/><path d="M23 23l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 lang="en">Microsoft Data: SharePoint, Power Platform, Access, Excel</h3><p>LinkedIn Learning</p><span class="voir">Voir le certificat<svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></a></li>
+      <li><a class="certif" href="https://www.linkedin.com/learning/certificates/26d926e7e485b21f1c0c9f66f5f1f874fdb0baf41d3809c25446de48d5680ae2" target="_blank" rel="noopener"><svg class="sceau" viewBox="0 0 60 60" aria-hidden="true"><path d="M20 34l-7 22 11-5 6 8 6-8 11 5-7-22z" fill="url(#gb)"/><circle cx="30" cy="23" r="20" fill="#fff"/><circle cx="30" cy="23" r="15" fill="url(#gb)"/><path d="M23 23l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3 lang="en">Technology and Data Careers in Government</h3><p>LinkedIn Learning</p><span class="voir">Voir le certificat<svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== Contact ========== -->
+<section class="section contact" id="contact">
+  <div class="conteneur">
+    <div class="texte">
+      <h2>On se <mark>parle ?</mark></h2>
+      <p>Un poste à pourvoir, un site à créer ou une question sur un projet : écrivez-moi.</p>
+      <div class="liens"><a href="mailto:emmanuelsenakpon@gmail.com">E-mail</a><a href="https://www.linkedin.com/in/emmanuel-agbotome-54a569224" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/emmanuelsenakpon12" target="_blank" rel="noopener">GitHub</a><a href="CV-Emmanuel-Agbotome.pdf" download>Mon CV</a></div>
+    </div>
+    <form id="form-contact">
+      <label>Votre nom<input id="nom" name="nom" autocomplete="name" required></label>
+      <label>Objet<input id="objet" name="objet" required></label>
+      <label>Message<textarea id="message" name="message" required></textarea></label>
+      <button class="btn btn-bleu" type="submit">Préparer l’e-mail<span><svg class="i" aria-hidden="true"><use href="#i-droite"/></svg></span></button>
+      <small id="retour" role="status">Votre messagerie s’ouvre avec le message prêt à partir.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ========== Pied de page ========== -->
+<footer class="pied"><div class="conteneur"><span>© <span id="annee">2026</span> Emmanuel Agbotome</span><span>Photographies des démos : Unsplash</span></div></footer>
+<a class="haut-page" id="haut-page" href="#accueil" aria-label="Revenir en haut de la page"><svg class="i" aria-hidden="true"><use href="#i-haut"/></svg></a>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+
+  /* ========== Menu mobile ========== */
+  const burger = $('#burger'), menu = $('#menu');
+  const basculer = (ouvrir) => {
+    menu.classList.toggle('ouvert', ouvrir);
+    burger.setAttribute('aria-expanded', ouvrir);
+    burger.setAttribute('aria-label', ouvrir ? 'Fermer le menu' : 'Ouvrir le menu');
+  };
+  burger.addEventListener('click', () => basculer(!menu.classList.contains('ouvert')));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav') || e.target.closest('.nav a')) basculer(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('ouvert')) { basculer(false); burger.focus(); }
+  });
+
+  /* ========== Section active dans la barre et bouton « haut de page » ========== */
+  const liens = $$('a', menu), sections = liens.map((l) => $(l.getAttribute('href')));
+  const suivre = () => {
+    let actif = 0;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .4) actif = i; });
+    if (scrollY + innerHeight > document.documentElement.scrollHeight - 4) actif = sections.length - 1;
+    liens.forEach((l, i) => i === actif ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'));
+    $('#haut-page').classList.toggle('visible', scrollY > innerHeight * .8);
+  };
+  addEventListener('scroll', suivre, { passive: true });
+  suivre();
+
+  /* ========== Compétences : une carte ouverte à la fois ========== */
+  const items = $$('#savoir > li'), large = matchMedia('(min-width: 861px)');
+  const ouvrir = (item) => items.forEach((li) => {
+    li.classList.toggle('ouvert', li === item);
+    $('button', li).setAttribute('aria-expanded', li === item);
+  });
+  items.forEach((li) => $('button', li).addEventListener('click', () => {
+    const ferme = !large.matches && li.classList.contains('ouvert');   // sur mobile, un second appui referme
+    const avant = li.getBoundingClientRect().top;
+    ouvrir(ferme ? null : li);
+    if (!large.matches) scrollBy({ top: li.getBoundingClientRect().top - avant, behavior: 'instant' });
+  }));
+  large.addEventListener('change', () => { if (!items.some((li) => li.classList.contains('ouvert'))) ouvrir(items[0]); });
+
+  /* ========== Contact : prépare un e-mail dans la messagerie du visiteur ========== */
+  $('#form-contact').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const corps = `${$('#message').value.trim()}\n\n${$('#nom').value.trim()}`;
+    location.href = `mailto:emmanuelsenakpon@gmail.com?subject=${encodeURIComponent($('#objet').value.trim())}&body=${encodeURIComponent(corps)}`;
+    $('#retour').textContent = 'Si rien ne s’ouvre, écrivez à emmanuelsenakpon@gmail.com.';
+  });
+
+  $('#annee').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
